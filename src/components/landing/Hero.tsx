@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
+import { Button } from "antd";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { DashboardMock } from "./DashboardMock";
 
@@ -61,10 +61,10 @@ export function Hero() {
         />
         {/* Grille technique façon dashboard */}
         <div
-          className="absolute inset-0 opacity-[0.14]"
+          className="absolute inset-0 opacity-[0.35]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+              "linear-gradient(rgba(22,119,255,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(22,119,255,0.18) 1px, transparent 1px)",
             backgroundSize: "56px 56px",
             maskImage: "radial-gradient(ellipse 70% 60% at 50% 35%, black, transparent)",
           }}
@@ -81,7 +81,7 @@ export function Hero() {
         >
           <motion.span
             variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/80 backdrop-blur"
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-sm"
           >
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-profit opacity-75" />
@@ -92,11 +92,11 @@ export function Hero() {
 
           <motion.h1
             variants={item}
-            className="mt-6 text-[40px] font-extrabold leading-[1.05] tracking-tight text-white sm:text-[56px]"
+            className="mt-6 text-[40px] font-extrabold leading-[1.05] tracking-tight text-card-foreground sm:text-[56px]"
           >
             Tes vacations de 12h,{" "}
             <motion.span
-              className="bg-gradient-to-r from-blue-400 via-sky-300 to-blue-500 bg-clip-text text-transparent"
+              className="bg-gradient-to-r from-accent via-sky-500 to-[#0958d9] bg-clip-text text-transparent"
               style={{ backgroundSize: "220% 100%" }}
               animate={reduce ? undefined : { backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -108,29 +108,31 @@ export function Hero() {
 
           <motion.p
             variants={item}
-            className="mx-auto mt-5 max-w-xl text-[15.5px] leading-7 text-white/70 sm:text-base"
+            className="mx-auto mt-5 max-w-xl text-[15.5px] leading-7 text-muted-foreground sm:text-base"
           >
             Pointe tes heures de jour comme de nuit, visualise ton calendrier
             et estime ta paie à partir de ton taux horaire. Simple, rapide, personnel.
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
+            <Button
+              type="primary"
               href="/sign-up"
-              className="group flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-7 text-[15px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(37,99,235,0.7)] transition hover:scale-[1.03] hover:bg-accent/90 active:scale-100 sm:w-auto"
+              size="large"
+              className="flex h-12 w-full items-center justify-center gap-2 text-[15px] font-semibold shadow-[0_10px_30px_-8px_rgba(22,119,255,0.7)] transition hover:bg-[#4096ff] active:scale-100 sm:w-auto"
             >
-              Créer un compte gratuit
-              <span className="transition-transform group-hover:translate-x-1">→</span>
-            </Link>
-            <Link
+              Créer un compte gratuit <span className="transition-transform group-hover:translate-x-1">→</span>
+            </Button>
+            <Button
               href="/sign-in"
-              className="flex h-12 w-full items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 text-[15px] font-semibold text-white backdrop-blur transition hover:scale-[1.03] hover:bg-white/20 active:scale-100 sm:w-auto"
+              size="large"
+              className="flex h-12 w-full items-center justify-center rounded-md border border-border bg-card px-7 text-[15px] font-semibold text-card-foreground transition hover:bg-muted active:scale-100 sm:w-auto"
             >
               Se connecter
-            </Link>
+            </Button>
           </motion.div>
 
-          <motion.p variants={item} className="mt-5 text-xs text-white/60">
+          <motion.p variants={item} className="mt-5 text-xs text-muted-foreground">
             Connexion par e-mail, Google ou Apple via Clerk · sans carte bancaire.
           </motion.p>
         </motion.div>

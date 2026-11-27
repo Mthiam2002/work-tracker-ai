@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { uploadPayslip } from "@/app/(protected)/payslips/payslips-actions";
 
 const inputClass =
-  "w-full rounded-2xl border border-border bg-card px-4 py-3 text-[15px] text-card-foreground outline-none transition focus:border-accent focus:bg-card focus:ring-4 focus:ring-accent/20 dark:border-white/10 dark:text-card-foreground dark:focus:bg-card";
+  "w-full rounded-2xl border border-border bg-card px-4 py-3 text-[15px] text-card-foreground outline-none transition focus:border-accent focus:bg-card focus:ring-4 focus:ring-accent/20";
 
 export function PayslipUploadForm() {
   const currentYear = new Date().getFullYear();
@@ -58,7 +58,7 @@ export function PayslipUploadForm() {
           type="file"
           accept="application/pdf,.pdf"
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          className="w-full rounded-2xl border border-dashed border-border bg-muted/60 px-4 py-6 text-sm text-muted-foreground file:mr-4 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-accent/90 dark:border-white/15 dark:text-muted-foreground"
+          className="w-full rounded-2xl border border-dashed border-border bg-muted/60 px-4 py-6 text-sm text-muted-foreground file:mr-4 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-accent/90"
         />
         {file && (
           <p className="mt-1.5 text-xs text-muted-foreground">
@@ -112,8 +112,8 @@ export function PayslipUploadForm() {
         <p
           className={`rounded-2xl px-4 py-3 text-sm ${
             isError
-              ? "bg-loss/12 text-loss dark:bg-loss/20 dark:text-loss"
-              : "bg-profit/12 text-profit dark:bg-profit/20 dark:text-profit"
+              ? "bg-loss/12 text-loss"
+              : "bg-profit/12 text-profit"
           }`}
         >
           {message}

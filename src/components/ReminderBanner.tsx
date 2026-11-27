@@ -24,14 +24,14 @@ export async function ReminderBanner() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 pt-6">
-      <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:flex-row sm:items-center dark:border-amber-500/30 dark:bg-amber-500/10">
+      <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-semibold text-amber-900 dark:text-amber-300">
+          <p className="text-sm font-semibold text-amber-900">
             {daysSince === null
               ? "Bienvenue ! Pointe ta première vacation."
               : `Aucune vacation depuis ${daysSince} jour${daysSince > 1 ? "s" : ""} — pense à pointer.`}
           </p>
-          <p className="mt-1 text-sm text-amber-800/80 dark:text-amber-200/70">
+          <p className="mt-1 text-sm text-amber-800/80">
             Un pointage régulier fiabilise tes totaux et ton salaire estimé.
           </p>
         </div>

@@ -1,87 +1,78 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* ============================================================
-   DESIGN TOKENS — Work Tracker (style : Financial Dashboard)
-   Palette : bleu confiance, vert profit, rouge perte.
+   DESIGN TOKENS — Work Tracker (style : Ant Design officiel)
+   Palette Ant : fond gris #f5f5f5, cartes blanches, bleu
+   #1677FF en primaire. Succès / erreur / warning Ant.
    Chiffres : Fira Code (tabulaire), texte : Fira Sans.
    ============================================================ */
 :root {
-  /* Mode clair */
-  --background: #eef3f9;
-  --foreground: #09090b;
+  /* Mode clair (tokens Ant : colorBgLayout / colorBgContainer / …) */
+  --background: #f5f5f5;
+  --foreground: rgba(0, 0, 0, 0.88);
   --card: #ffffff;
-  --card-foreground: #09090b;
-  --muted: #e8ecf0;
-  --muted-foreground: #475569;
-  --border: #e4e4e7;
-  --accent: #2563eb;
+  --card-foreground: rgba(0, 0, 0, 0.88);
+  --muted: #f0f0f0;
+  --muted-foreground: rgba(0, 0, 0, 0.65);
+  --border: #f0f0f0;          /* colorBorderSecondary (cartes, séparateurs) */
+  --border-strong: #d9d9d9;   /* colorBorder (champs de saisie) */
+  --accent: #1677ff;
   --accent-foreground: #ffffff;
-  --ring: #2563eb;
+  --ring: #1677ff;
 
-  /* Sémantique paie (contrasté en light) */
-  --profit: #16a34a;
-  --loss: #dc2626;
-  --premium: #7c3aed; /* majorations / HS */
+  /* Sémantique paie (palette Ant) */
+  --profit: #52c41a;   /* colorSuccess */
+  --loss: #ff4d4f;     /* colorError */
+  --premium: #722ed1;  /* violet */
+  --warning: #faad14;  /* colorWarning */
 
-  /* Surfaces dégradé (hero pages) */
-  --hero-from: #0d1c38;
-  --hero-to: #070f24;
+  /* Surfaces dégradé (hero marketing) : blanc → bleu très clair */
+  --hero-from: #ffffff;
+  --hero-to: #e8f2ff;
+
+  /* Panneaux admin (hero dashboard / pages protégées) : bleu Ant Pro */
+  --panel-from: #1677ff;
+  --panel-to: #0958d9;
+
+  /* Bleu clair lisible sur panneaux sombres */
+  --accent-soft: #7db4ff;
 
   /* Rayons / espacements dashboard (dense) */
-  --radius-card: 1rem;
+  --radius-card: 0.5rem;
   --space-card: 1rem;
 }
 
-.dark {
-  /* Mode sombre (prioritaire) */
-  --background: #070f24;
-  --foreground: #ededed;
-  --card: #0d1c38;
-  --card-foreground: #f5f7fa;
-  --muted: #132444;
-  --muted-foreground: #8b9bb4;
-  --border: rgba(255, 255, 255, 0.1);
-  --accent: #2563eb;
-  --accent-foreground: #ffffff;
-  --ring: #3b82f6;
-
-  /* Sémantique paie (vif sur fond sombre) */
-  --profit: #22c55e;
-  --loss: #ef4444;
-  --premium: #a78bfa;
-}
-
 /* ------------------------------------------------------------
-   Portées de thème — pour les pages mixtes (ex : page d'accueil
-   hero sombre + sections claires). Force les tokens localement
-   quelle que soit la classe .dark du <html>.
+   Mode sombre (optionnel, activé par le bouton de thème).
+   Défaut : clair — cette classe n'apparaît que si l'utilisateur
+   clique sur le bouton 🌙/☀️.
    ------------------------------------------------------------ */
-.theme-light {
-  --background: #eef3f9;
-  --foreground: #09090b;
-  --card: #ffffff;
-  --card-foreground: #09090b;
-  --muted: #e8ecf0;
-  --muted-foreground: #475569;
-  --border: #e4e4e7;
-  --profit: #16a34a;
-  --loss: #dc2626;
-  --premium: #7c3aed;
-}
+.dark {
+  --background: #000000;
+  --foreground: rgba(255, 255, 255, 0.85);
+  --card: #141414;
+  --card-foreground: rgba(255, 255, 255, 0.85);
+  --muted: #1f1f1f;
+  --muted-foreground: rgba(255, 255, 255, 0.65);
+  --border: #303030;
+  --border-strong: #424242;
+  --accent: #1668dc;
+  --accent-foreground: #ffffff;
+  --ring: #1668dc;
 
-.theme-dark {
-  --background: #070f24;
-  --foreground: #ededed;
-  --card: #0d1c38;
-  --card-foreground: #f5f7fa;
-  --muted: #132444;
-  --muted-foreground: #8b9bb4;
-  --border: rgba(255, 255, 255, 0.1);
-  --profit: #22c55e;
-  --loss: #ef4444;
+  /* Sémantique paie (darkAlgorithm Ant) */
+  --profit: #49aa19;
+  --loss: #dc4446;
   --premium: #a78bfa;
+  --warning: #d89614;
+
+  /* Hero marketing en mode sombre */
+  --hero-from: #0d1c38;
+  --hero-to: #070f24;
+
+  /* Panneaux admin plus profonds */
+  --panel-from: #0958d9;
+  --panel-to: #003eb3;
 }
 
 @theme inline {
@@ -92,12 +83,15 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-ring: var(--ring);
   --color-profit: var(--profit);
   --color-loss: var(--loss);
   --color-premium: var(--premium);
+  --color-warning: var(--warning);
+  --color-accent-soft: var(--accent-soft);
 
   --font-sans: var(--font-fira-sans), system-ui, sans-serif;
   --font-mono: var(--font-fira-code), ui-monospace, monospace;
@@ -129,10 +123,10 @@ body {
    ------------------------------------------------------------ */
 .auth-form .cl-input,
 .auth-form .cl-formFieldInput {
-  background-color: var(--background) !important;
-  border-color: var(--border) !important;
+  background-color: var(--card) !important;
+  border-color: var(--border-strong) !important;
   color: var(--card-foreground) !important;
-  border-radius: 0.75rem !important;
+  border-radius: 0.375rem !important;
   font-size: 15px !important;
 }
 .auth-form .cl-input::placeholder {
@@ -147,21 +141,20 @@ body {
   --accent-foreground: #ffffff;
 }
 .auth-form .cl-formButtonPrimary {
-  background-color: #2563eb !important;
+  background-color: #1677ff !important;
   color: #ffffff !important;
-  border-radius: 9999px !important;
+  border-radius: 0.375rem !important;
   font-weight: 600 !important;
 }
 .auth-form .cl-formButtonPrimary:hover {
-  background-color: rgba(37, 99, 235, 0.9) !important;
+  background-color: #4096ff !important;
 }
 .auth-form .cl-socialButtonsBlockButton {
-  background-color: var(--background) !important;
-  /* --border est lui aussi redéfini par Clerk : bordure du thème light (le
-     formulaire est toujours forcé en clair via .theme-light). */
-  border-color: #e4e4e7 !important;
+  background-color: var(--card) !important;
+  /* --border est lui aussi redéfini par Clerk : bordure du thème clair. */
+  border-color: #d9d9d9 !important;
   color: var(--card-foreground) !important;
-  border-radius: 9999px !important;
+  border-radius: 0.375rem !important;
 }
 .auth-form .cl-socialButtonsBlockButton:hover {
   background-color: var(--muted) !important;
@@ -174,15 +167,17 @@ body {
   color: var(--muted-foreground) !important;
 }
 .auth-form .cl-footerActionLink,
-.auth-form .cl-formFieldLabel,
 .auth-form .cl-backLink {
   color: var(--accent) !important;
 }
+.auth-form .cl-formFieldLabel {
+  color: var(--foreground) !important;
+}
 .auth-form .cl-otpCodeFieldInput {
-  background-color: var(--background) !important;
-  border-color: var(--border) !important;
+  background-color: var(--card) !important;
+  border-color: var(--border-strong) !important;
   color: var(--card-foreground) !important;
-  border-radius: 0.75rem !important;
+  border-radius: 0.375rem !important;
 }
 
 /* Animations d'entrée (dashboard) */

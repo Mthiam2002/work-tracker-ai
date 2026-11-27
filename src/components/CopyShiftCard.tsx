@@ -2,6 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { Button, Card, Checkbox, Tag } from "antd";
+import { CopyOutlined } from "@ant-design/icons";
 import { createWorkShift } from "@/app/(protected)/shifts/shifts-actions";
 
 export type LastShiftInfo = {
@@ -61,51 +63,53 @@ export function CopyShiftCard({ last }: { last: LastShiftInfo }) {
   }
 
   return (
-    <div id="copier-vacation" className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-white">
-      <p className="flex items-center gap-2 text-[13px] font-bold">📋 Copier une vacation</p>
-      <p className="mt-0.5 text-[11px] text-white/50">
+    <Card
+      id="copier-vacation"
+      className="motion-safe:animate-[card-in_500ms_ease-out_both]"
+      title={
+        <span className="flex items-center gap-2 text-[13px]">
+          <CopyOutlined className="text-[#1677ff]" /> Copier une vacation
+        </span>
+      }
+    >
+      <p className="text-[11px] text-muted-foreground">
         {last
           ? `Répète ${last.start} → ${last.end}${last.endsNextDay ? " (+1j)" : ""} sur les jours cochés.`
           : "Gagnez du temps sur les mêmes horaires."}
       </p>
       {last ? (
         <>
-          <p className="mt-3 text-[11px] font-semibold text-white/60">Répéter sur :</p>
+          <p className="mt-3 text-[11px] font-semibold text-muted-foreground">Répéter sur :</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {days.map((d, i) => (
-              <button
+              <Checkbox
                 key={d.iso}
-                type="button"
-                onClick={() => setChecked((c) => c.map((v, j) => (j === i ? !v : v)))}
-                aria-pressed={checked[i]}
-                className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10.5px] font-medium transition ${
-                  checked[i] ? "border-[#2f8bff]/60 bg-[#2f8bff]/15 text-white" : "border-white/10 text-white/50 hover:text-white"
-                }`}
+                checked={checked[i]}
+                onChange={() => setChecked((c) => c.map((v, j) => (j === i ? !v : v)))}
               >
-                <span
-                  className={`flex h-3.5 w-3.5 items-center justify-center rounded border text-[9px] ${
-                    checked[i] ? "border-[#2f8bff] bg-[#2f8bff] text-white" : "border-white/30 text-transparent"
-                  }`}
-                >
-                  ✓
-                </span>
-                {d.label}
-              </button>
+                <span className="text-[10.5px] font-medium text-card-foreground">{d.label}</span>
+              </Checkbox>
             ))}
           </div>
-          <button
-            type="button"
+          <Button
+            type="primary"
             onClick={handleCreate}
-            disabled={isPending || count === 0}
-            className="mt-3 h-10 w-full rounded-full bg-[#1d6ff2] text-[12.5px] font-semibold transition hover:bg-[#1859c4] disabled:opacity-40"
+            loading={isPending}
+            disabled={count === 0}
+            block
+            className="mt-3"
           >
             {isPending ? "Création…" : `Créer ${count} vacation${count > 1 ? "s" : ""}`}
-          </button>
-          {message && <p className="mt-2 text-center text-[11.5px] text-emerald-300">{message}</p>}
+          </Button>
+          {message && (
+            <p className="mt-2 text-center text-[11.5px]">
+              <Tag color="green" className="m-0">{message}</Tag>
+            </p>
+          )}
         </>
       ) : (
-        <p className="mt-2 text-[11.5px] text-white/50">Pointez une première vacation pour pouvoir la copier.</p>
+        <p className="mt-2 text-[11.5px] text-muted-foreground">Pointez une première vacation pour pouvoir la copier.</p>
       )}
-    </div>
+    </Card>
   );
 }

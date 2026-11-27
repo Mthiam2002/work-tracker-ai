@@ -92,7 +92,7 @@ export function PushReminderToggle() {
           disabled={isPending}
           onClick={handleToggle}
           className={`flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition disabled:opacity-50 ${
-            subscribed ? "justify-end bg-accent" : "justify-start bg-muted dark:bg-white/10"
+            subscribed ? "justify-end bg-accent" : "justify-start bg-muted"
           }`}
         >
           <span className="h-5 w-5 rounded-full bg-white" />

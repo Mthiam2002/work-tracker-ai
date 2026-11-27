@@ -2,6 +2,15 @@
 
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
+import dayjs from "dayjs";
+import { Alert, Button, Card, Checkbox, DatePicker, InputNumber, Select, Switch, Tag, Tooltip } from "antd";
+import {
+  ClockCircleOutlined,
+  InfoCircleOutlined,
+  PauseCircleOutlined,
+  PlusCircleOutlined,
+  RightOutlined,
+} from "@ant-design/icons";
 import { createWorkShift, updateWorkShift } from "./shifts-actions";
 import { computePay } from "@/lib/pay";
 import { brutToNet } from "@/lib/salary";
@@ -70,8 +79,9 @@ function withFallback(value: string) {
   return TIME_OPTS.includes(value) ? TIME_OPTS : [value, ...TIME_OPTS];
 }
 
-const darkInput =
-  "w-full appearance-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[14px] text-white outline-none transition placeholder:text-white/30 focus:border-[#2f8bff]/60 [color-scheme:dark]";
+function timeOptions(value: string) {
+  return withFallback(value).map((v) => ({ value: v, label: v }));
+}
 
 export function ShiftForm({
   shiftId,
@@ -198,309 +208,373 @@ export function ShiftForm({
   if (estimate && estimate.overtimeHours > 0)
     detected.push(`${hoursLabel(estimate.overtimeHours)} supplémentaires retenues – majoration +${Math.round(economy.overtimeMult * 100)}%`);
 
+  const sectionTitle = "text-[13px] font-semibold text-card-foreground";
+  const numBadge = "text-accent font-bold";
+
   return (
-    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
       {/* Formulaire */}
-      <form
-        onSubmit={handleSubmit}
-        className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-white sm:p-6"
-      >
-        {/* 1. Type */}
-        <p className="text-[13px] font-bold">
-          <span className="text-[#6ea8ff]">1.</span> <span className="ml-1">Type de vacation</span>
-        </p>
-        <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-          {TYPES.map((t) => {
-            const active = activeType === t.key;
-            return (
-              <button
-                key={t.key}
-                type="button"
-                onClick={() => applyType(t.key)}
-                aria-pressed={active}
-                className={`relative rounded-xl border p-3.5 text-left transition ${
-                  active ? "border-[#2f8bff] bg-[#2f8bff]/15" : "border-white/10 bg-white/[0.03] hover:border-white/25"
-                }`}
-              >
-                {active && (
-                  <span className="absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#2f8bff] text-[10px] font-bold">
-                    ✓
-                  </span>
-                )}
-                <span className="block text-[19px]">
-                  {t.key === "jour" ? "☀️" : t.key === "custom" ? "🎚️" : t.key === "nuit2" ? "🌙→" : "🌙"}
-                </span>
-                <span className="mt-1 block text-[12.5px] font-bold">{t.label}</span>
-                <span className="block text-[11px] text-white/50">{t.sub}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 2. Date et horaires */}
-        <p className="mt-6 text-[13px] font-bold">
-          <span className="text-[#6ea8ff]">2.</span> <span className="ml-1">Date et horaires</span>
-        </p>
-        <div className="mt-3 max-w-[300px]">
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required className={darkInput} />
-        </div>
-
-        <div className="mt-3 grid items-center gap-2.5 sm:grid-cols-[1fr_auto_1fr]">
-          <label className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5">
-            <span className="text-[15px]">🕐</span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[10.5px] text-white/45">Début</span>
-              <select value={startTime} onChange={(e) => setStartTime(e.target.value)} className="w-full appearance-none bg-transparent text-[15px] font-bold outline-none [color-scheme:dark]">
-                {withFallback(startTime).map((o) => (
-                  <option key={o} value={o} className="bg-[#101f3a]">
-                    {o}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </label>
-          <span className="hidden text-white/40 sm:block">→</span>
-          <label className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5">
-            <span className="text-[15px]">🕐</span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[10.5px] text-white/45">Fin{endsNextDay ? " (J+1)" : ""}</span>
-              <select value={endTime} onChange={(e) => setEndTime(e.target.value)} className="w-full appearance-none bg-transparent text-[15px] font-bold outline-none [color-scheme:dark]">
-                {withFallback(endTime).map((o) => (
-                  <option key={o} value={o} className="bg-[#101f3a]">
-                    {o}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </label>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setEndsNextDay((v) => !v)}
-          aria-pressed={endsNextDay}
-          className={`mt-2.5 flex w-full items-center gap-2 rounded-xl border px-4 py-2.5 text-left text-[12px] transition ${
-            endsNextDay ? "border-[#2f8bff]/60 bg-[#2f8bff]/10 text-white" : "border-white/10 bg-white/[0.02] text-white/55 hover:text-white"
-          }`}
-        >
-          <span className={`flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition ${endsNextDay ? "justify-end bg-[#2f8bff]" : "justify-start bg-white/20"}`}>
-            <span className="h-4 w-4 rounded-full bg-white" />
-          </span>
-          Fin le lendemain <span className="text-white/40">(nuit : ex. 20h → 08h)</span>
-        </button>
-
-        {/* Barre visuelle */}
-        <div className="mt-4">
-          <div className="flex items-center gap-3">
-            <span className="text-[16px]">☀️</span>
-            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
-              <div className="h-full rounded-full bg-gradient-to-r from-[#2f8bff] to-[#5ea9ff] transition-all" style={{ width: `${barPct}%` }} />
+      <Card className="motion-safe:animate-[card-in_450ms_ease-out_both]">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          {/* 1. Type */}
+          <section>
+            <p className={sectionTitle}>
+              <span className={numBadge}>1.</span> <span className="ml-1">Type de vacation</span>
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+              {TYPES.map((t) => {
+                const active = activeType === t.key;
+                return (
+                  <button
+                    key={t.key}
+                    type="button"
+                    onClick={() => applyType(t.key)}
+                    aria-pressed={active}
+                    className={`relative rounded-lg border p-3.5 text-left transition ${
+                      active
+                        ? "border-[#1677ff] bg-[#1677ff]/[0.06] shadow-[0_0_0_2px_rgba(22,119,255,0.12)]"
+                        : "border-border bg-card hover:border-[#1677ff]/50 hover:bg-muted/60"
+                    }`}
+                  >
+                    {active && (
+                      <span className="absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#1677ff] text-[10px] font-bold text-white">
+                        ✓
+                      </span>
+                    )}
+                    <span className="block text-[19px]">
+                      {t.key === "jour" ? "☀️" : t.key === "custom" ? "🎚️" : t.key === "nuit2" ? "🌙→" : "🌙"}
+                    </span>
+                    <span className="mt-1 block text-[12.5px] font-bold text-card-foreground">{t.label}</span>
+                    <span className="block text-[11px] text-muted-foreground">{t.sub}</span>
+                  </button>
+                );
+              })}
             </div>
-            <span className="text-[16px]">🌙</span>
-          </div>
-          <div className="mt-1.5 flex items-center text-[11.5px] text-white/50">
-            <span>{startTime || "--:--"}</span>
-            <span className="mx-auto text-[14px] font-extrabold text-[#5ea9ff]">{estimate ? hoursLabel(estimate.totalHours) : "—"}</span>
-            <span>{endTime || "--:--"}</span>
-          </div>
-        </div>
+          </section>
 
-        {/* Pause */}
-        <div className="mt-3 flex flex-wrap items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[14px]">⏸</span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[12.5px] font-bold">Pause</span>
-            <span className="block text-[10.5px] text-white/45">(en minutes, rémunérée ou non)</span>
-          </span>
-          <input
-            type="number"
-            value={breakMinutes}
-            min="0"
-            step="5"
-            onChange={(e) => setBreakMinutes(e.target.value)}
-            className="w-[70px] rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-center text-[13px] font-bold outline-none focus:border-[#2f8bff]/60 [color-scheme:dark]"
-          />
-          <span className="text-[11.5px] text-white/50">min</span>
-          <span
-            title="La pause est toujours rémunérée (incluse dans le total)"
-            className="flex cursor-help items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-[11.5px] font-semibold text-white/70"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#2f8bff]" /> Rémunérée
-          </span>
-        </div>
+          {/* 2. Date et horaires */}
+          <section>
+            <p className={sectionTitle}>
+              <span className={numBadge}>2.</span> <span className="ml-1">Date et horaires</span>
+            </p>
+            <div className="mt-3 max-w-[300px]">
+              <DatePicker
+                value={dayjs(date)}
+                format="YYYY-MM-DD"
+                allowClear={false}
+                style={{ width: "100%" }}
+                onChange={(d) => setDate(d ? d.format("YYYY-MM-DD") : today)}
+              />
+            </div>
 
-        {/* Heures supplémentaires */}
-        <div className="mt-3 flex flex-wrap items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[14px]">➕</span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[12.5px] font-bold">Heures supplémentaires</span>
-            <span className="block text-[10.5px] text-white/45">
-              dans cette vacation, payées +{Math.round(economy.overtimeMult * 100)}%
-            </span>
-          </span>
-          <input
-            type="number"
-            value={overtimeInput}
-            min="0"
-            step="0.5"
-            onChange={(e) => setOvertimeInput(e.target.value)}
-            className="w-[70px] rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-center text-[13px] font-bold outline-none focus:border-[#2f8bff]/60 [color-scheme:dark]"
-          />
-          <span className="text-[11.5px] text-white/50">h</span>
-          {overtimeHours > 0 && estimate && (
-            <span
-              title="Les heures supplémentaires sont payées au taux majoré et comptent en plus"
-              className="flex cursor-help items-center gap-1.5 rounded-lg border border-[#2f8bff]/40 bg-[#2f8bff]/10 px-3 py-1.5 text-[11.5px] font-semibold text-[#8db8ff]"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#2f8bff]" /> +{eur.format(estimate.overtimePay)}
-            </span>
-          )}
-        </div>
-
-        {isEdit && (
-          <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-[13px]">
-            <input type="checkbox" checked={recalcRate} onChange={(e) => setRecalcRate(e.target.checked)} className="mt-0.5 h-4 w-4 accent-blue-500" />
-            <span>
-              <span className="block font-semibold">Recalculer au taux actuel</span>
-              <span className="block text-[11.5px] text-white/50">Décoché = garde le taux d&apos;origine (historique préservé).</span>
-            </span>
-          </label>
-        )}
-
-        {/* 3. Options avancées */}
-        <p className="mt-6 flex items-center justify-between text-[13px] font-bold">
-          <span>
-            <span className="text-[#6ea8ff]">3.</span> <span className="ml-1">Options avancées</span>{" "}
-            <span className="font-medium text-white/40">(facultatif)</span>
-          </span>
-          <span className="text-white/30">⌄</span>
-        </p>
-        <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-          <Link href="/settings" className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 transition hover:border-white/25">
-            <span className="block text-[16px]">👻</span>
-            <span className="mt-1 block text-[12px] font-bold">Majoration(s)</span>
-            <span className="block text-[10.5px] text-white/45">Dimanche, Nuit, Férié…</span>
-          </Link>
-          {[
-            { icon: "📍", label: "Lieu", sub: "Site, chantier…" },
-            { icon: "📝", label: "Commentaire", sub: "Ajouter une note…" },
-          ].map((o) => (
-            <span key={o.label} title="Bientôt disponible" className="cursor-not-allowed rounded-xl border border-white/10 bg-white/[0.02] p-3.5 opacity-60">
-              <span className="block text-[16px]">{o.icon}</span>
-              <span className="mt-1 block text-[12px] font-bold">
-                {o.label} <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold text-white/60">Bientôt</span>
+            <div className="mt-3 grid items-center gap-2.5 sm:grid-cols-[1fr_auto_1fr]">
+              <label className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2">
+                <ClockCircleOutlined className="text-muted-foreground" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[10.5px] text-muted-foreground">Début</span>
+                  <Select
+                    value={startTime}
+                    options={timeOptions(startTime)}
+                    onChange={setStartTime}
+                    variant="borderless"
+                    className="w-full"
+                    aria-label="Heure de début"
+                  />
+                </span>
+              </label>
+              <span className="hidden text-muted-foreground sm:block">
+                <RightOutlined />
               </span>
-              <span className="block text-[10.5px] text-white/45">{o.sub}</span>
+              <label className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2">
+                <ClockCircleOutlined className="text-muted-foreground" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[10.5px] text-muted-foreground">Fin{endsNextDay ? " (J+1)" : ""}</span>
+                  <Select
+                    value={endTime}
+                    options={timeOptions(endTime)}
+                    onChange={setEndTime}
+                    variant="borderless"
+                    className="w-full"
+                    aria-label="Heure de fin"
+                  />
+                </span>
+              </label>
+            </div>
+
+            <div className="mt-2.5 flex w-full items-center gap-3 rounded-lg border border-border bg-card px-4 py-2.5">
+              <Switch
+                size="small"
+                checked={endsNextDay}
+                onChange={setEndsNextDay}
+                aria-pressed={endsNextDay}
+              />
+              <span className="text-[12px] text-card-foreground">
+                Fin le lendemain <span className="text-muted-foreground">(nuit : ex. 20h → 08h)</span>
+              </span>
+            </div>
+
+            {/* Barre visuelle */}
+            <div className="mt-4">
+              <div className="flex items-center gap-3">
+                <span className="text-[16px]">☀️</span>
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#1677ff] to-[#69b1ff] transition-all"
+                    style={{ width: `${barPct}%` }}
+                  />
+                </div>
+                <span className="text-[16px]">🌙</span>
+              </div>
+              <div className="mt-1.5 flex items-center text-[11.5px] text-muted-foreground">
+                <span className="tnum">{startTime || "--:--"}</span>
+                <span className="tnum mx-auto text-[14px] font-extrabold text-[#1677ff]">
+                  {estimate ? hoursLabel(estimate.totalHours) : "—"}
+                </span>
+                <span className="tnum">{endTime || "--:--"}</span>
+              </div>
+            </div>
+          </section>
+
+          {/* Pause */}
+          <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted/50 px-4 py-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-[14px] text-muted-foreground">
+              <PauseCircleOutlined />
             </span>
-          ))}
-          {showRepeatTile && (
-            <a href="#copier-vacation" className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 transition hover:border-white/25">
-              <span className="block text-[16px]">🔁</span>
-              <span className="mt-1 block text-[12px] font-bold">Répéter</span>
-              <span className="block text-[10.5px] text-white/45">Même vacation plusieurs jours</span>
-            </a>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[12.5px] font-bold text-card-foreground">Pause</span>
+              <span className="block text-[10.5px] text-muted-foreground">(en minutes, rémunérée ou non)</span>
+            </span>
+            <InputNumber
+              value={Number(breakMinutes) || 0}
+              min={0}
+              step={5}
+              onChange={(v) => setBreakMinutes(v === null ? "0" : String(v))}
+              className="w-[90px]"
+              aria-label="Pause en minutes"
+            />
+            <span className="text-[11.5px] text-muted-foreground">min</span>
+            <Tooltip title="La pause est toujours rémunérée (incluse dans le total)">
+              <Tag color="blue" className="m-0 cursor-help">
+                Rémunérée
+              </Tag>
+            </Tooltip>
+          </div>
+
+          {/* Heures supplémentaires */}
+          <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted/50 px-4 py-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-[14px] text-muted-foreground">
+              <PlusCircleOutlined />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[12.5px] font-bold text-card-foreground">Heures supplémentaires</span>
+              <span className="block text-[10.5px] text-muted-foreground">
+                dans cette vacation, payées +{Math.round(economy.overtimeMult * 100)}%
+              </span>
+            </span>
+            <InputNumber
+              value={Number(overtimeInput.replace(",", ".")) || 0}
+              min={0}
+              step={0.5}
+              onChange={(v) => setOvertimeInput(v === null ? "0" : String(v))}
+              className="w-[90px]"
+              aria-label="Heures supplémentaires"
+            />
+            <span className="text-[11.5px] text-muted-foreground">h</span>
+            {overtimeHours > 0 && estimate && (
+              <Tooltip title="Les heures supplémentaires sont payées au taux majoré et comptent en plus">
+                <Tag color="gold" className="tnum m-0 cursor-help">
+                  +{eur.format(estimate.overtimePay)}
+                </Tag>
+              </Tooltip>
+            )}
+          </div>
+
+          {isEdit && (
+            <div className="rounded-lg border border-border bg-card p-4">
+              <Checkbox
+                checked={recalcRate}
+                onChange={(e) => setRecalcRate(e.target.checked)}
+              >
+                <span className="text-[13px] font-semibold text-card-foreground">Recalculer au taux actuel</span>
+              </Checkbox>
+              <p className="mt-1 pl-6 text-[11.5px] text-muted-foreground">
+                Décoché = garde le taux d&apos;origine (historique préservé).
+              </p>
+            </div>
           )}
-        </div>
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1d6ff2] text-[14px] font-semibold text-white transition hover:bg-[#1859c4] disabled:opacity-50"
-        >
-          {isPending ? (isEdit ? "Mise à jour…" : "Création en cours…") : isEdit ? "Mettre à jour" : "Continuer"} →
-        </button>
-        <Link
-          href="/calendar"
-          className="mt-2 block text-center text-[12.5px] font-medium text-white/50 transition hover:text-white"
-        >
-          Annuler
-        </Link>
+          {/* 3. Options avancées */}
+          <section>
+            <p className={sectionTitle}>
+              <span className={numBadge}>3.</span> <span className="ml-1">Options avancées</span>{" "}
+              <span className="font-medium text-muted-foreground">(facultatif)</span>
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+              <Link
+                href="/settings"
+                className="rounded-lg border border-border bg-card p-3.5 transition hover:border-[#1677ff]/50 hover:bg-muted/60"
+              >
+                <span className="block text-[16px]">👻</span>
+                <span className="mt-1 block text-[12px] font-bold text-card-foreground">Majoration(s)</span>
+                <span className="block text-[10.5px] text-muted-foreground">Dimanche, Nuit, Férié…</span>
+              </Link>
+              {[
+                { icon: "📍", label: "Lieu", sub: "Site, chantier…" },
+                { icon: "📝", label: "Commentaire", sub: "Ajouter une note…" },
+              ].map((o) => (
+                <span
+                  key={o.label}
+                  title="Bientôt disponible"
+                  className="cursor-not-allowed rounded-lg border border-border bg-card p-3.5 opacity-60"
+                >
+                  <span className="block text-[16px]">{o.icon}</span>
+                  <span className="mt-1 block text-[12px] font-bold text-card-foreground">
+                    {o.label} <span className="ml-1 rounded bg-muted px-1.5 py-0.5 text-[9px] font-semibold text-muted-foreground">Bientôt</span>
+                  </span>
+                  <span className="block text-[10.5px] text-muted-foreground">{o.sub}</span>
+                </span>
+              ))}
+              {showRepeatTile && (
+                <a
+                  href="#copier-vacation"
+                  className="rounded-lg border border-border bg-card p-3.5 transition hover:border-[#1677ff]/50 hover:bg-muted/60"
+                >
+                  <span className="block text-[16px]">🔁</span>
+                  <span className="mt-1 block text-[12px] font-bold text-card-foreground">Répéter</span>
+                  <span className="block text-[10.5px] text-muted-foreground">Même vacation plusieurs jours</span>
+                </a>
+              )}
+            </div>
+          </section>
 
-        {message && (
-          <p className={`mt-4 rounded-xl px-4 py-3 text-[13px] ${isError ? "bg-red-500/15 text-[#ff9a9a]" : "bg-emerald-500/15 text-emerald-300"}`}>
-            {message}
-          </p>
-        )}
-      </form>
+          <div>
+            <Button
+              type="primary"
+              htmlType="submit"
+              loading={isPending}
+              size="large"
+              block
+              className="h-11 text-[14px] font-semibold"
+            >
+              {isPending ? (isEdit ? "Mise à jour…" : "Création en cours…") : isEdit ? "Mettre à jour" : "Continuer"}
+            </Button>
+            <Link
+              href="/calendar"
+              className="mt-2 block text-center text-[12.5px] font-medium text-muted-foreground transition hover:text-[#1677ff]"
+            >
+              Annuler
+            </Link>
+          </div>
+
+          {message && (
+            <Alert type={isError ? "error" : "success"} showIcon title={message} />
+          )}
+        </form>
+      </Card>
 
       {/* Récapitulatif temps réel */}
       <aside className="flex min-w-0 flex-col gap-3">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-white">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-[15px]">🧾</span>
-            <h2 className="text-[14px] font-bold">Récapitulatif</h2>
-          </div>
-          <p className="ml-auto mt-1 w-fit rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
-            Estimation en temps réel
-          </p>
-
-          <div className="mt-3 rounded-xl bg-white/[0.04] p-3.5">
-            <p className="flex items-center gap-2 text-[13px] font-bold">☀️ {longDateLabel(date)}</p>
-            <p className="mt-0.5 pl-7 text-[11px] text-white/50">{endsNextDay ? "Vacation de nuit" : "Vacation de jour"}</p>
-          </div>
-          <div className="mt-2 rounded-xl bg-white/[0.04] p-3.5">
-            <p className="flex items-center gap-2 text-[13px] font-bold">
-              🕐 {startTime || "--:--"} → {endTime || "--:--"}
-              {endsNextDay ? " (+1j)" : ""}
-            </p>
-            <p className="mt-0.5 pl-7 text-[11px] text-white/50">{estimate ? `${hoursLabel(estimate.totalHours)} travaillées` : "—"}</p>
-          </div>
-          <div className="mt-2 rounded-xl bg-white/[0.04] p-3.5">
-            <p className="flex items-center gap-2 text-[13px] font-bold">⏸ Pause</p>
-            <p className="mt-0.5 pl-7 text-[11px] text-white/50">{breakMinutes || "0"} min (rémunérée)</p>
-          </div>
-
-          <div className="mt-2 flex items-center gap-3 rounded-xl bg-white/[0.04] p-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-[17px] font-bold">$</span>
-            <span>
-              <span className="block text-[19px] font-extrabold">{estimate ? eur.format(estimate.estimatedPay) : "—"}</span>
-              <span className="block text-[10.5px] text-white/50">brut estimé</span>
+        <Card
+          className="motion-safe:animate-[card-in_500ms_ease-out_both]"
+          title={
+            <span className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-profit text-[13px] text-white">
+                🧾
+              </span>
+              Récapitulatif
             </span>
-            <span className="ml-auto text-right">
-              <span className="block text-[12.5px] font-bold text-white/85">≈ {estimate ? eur.format(estimate.net) : "—"}</span>
-              <span className="block text-[10.5px] text-white/50">net estimé</span>
-            </span>
-          </div>
+          }
+          extra={<Tag color="green" className="m-0">Temps réel</Tag>}
+        >
+          <div className="flex flex-col gap-2">
+            <div className="rounded-lg bg-muted p-3.5">
+              <p className="flex items-center gap-2 text-[13px] font-bold text-card-foreground">
+                ☀️ {longDateLabel(date)}
+              </p>
+              <p className="mt-0.5 pl-7 text-[11px] text-muted-foreground">
+                {endsNextDay ? "Vacation de nuit" : "Vacation de jour"}
+              </p>
+            </div>
+            <div className="rounded-lg bg-muted p-3.5">
+              <p className="tnum flex items-center gap-2 text-[13px] font-bold text-card-foreground">
+                🕐 {startTime || "--:--"} → {endTime || "--:--"}
+                {endsNextDay ? " (+1j)" : ""}
+              </p>
+              <p className="mt-0.5 pl-7 text-[11px] text-muted-foreground">
+                {estimate ? `${hoursLabel(estimate.totalHours)} travaillées` : "—"}
+              </p>
+            </div>
+            <div className="rounded-lg bg-muted p-3.5">
+              <p className="flex items-center gap-2 text-[13px] font-bold text-card-foreground">⏸ Pause</p>
+              <p className="mt-0.5 pl-7 text-[11px] text-muted-foreground">{breakMinutes || "0"} min (rémunérée)</p>
+            </div>
 
-          <div className="mt-2 rounded-xl bg-white/[0.04] p-3.5">
-            <p className="flex items-center gap-1.5 text-[12px] font-bold">📘 Détail des majorations</p>
-            <dl className="mt-2 space-y-1.5 text-[12px]">
-              <div className="flex justify-between gap-2">
-                <dt className="text-white/55">Salaire de base ({estimate ? hoursLabel(estimate.totalHours - estimate.overtimeHours) : "—"})</dt>
-                <dd className="font-semibold">{estimate ? eur.format(estimate.base) : "—"}</dd>
-              </div>
-              {estimate && estimate.overtimeHours > 0 && (
+            <div className="flex items-center gap-3 rounded-lg bg-muted p-3.5">
+              <span className="tnum flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-profit text-[15px] font-bold text-white">
+                €
+              </span>
+              <span>
+                <span className="tnum block text-[19px] font-extrabold text-card-foreground">
+                  {estimate ? eur.format(estimate.estimatedPay) : "—"}
+                </span>
+                <span className="block text-[10.5px] text-muted-foreground">brut estimé</span>
+              </span>
+              <span className="ml-auto text-right">
+                <span className="tnum block text-[12.5px] font-bold text-card-foreground">
+                  ≈ {estimate ? eur.format(estimate.net) : "—"}
+                </span>
+                <span className="block text-[10.5px] text-muted-foreground">net estimé</span>
+              </span>
+            </div>
+
+            <div className="rounded-lg bg-muted p-3.5">
+              <p className="flex items-center gap-1.5 text-[12px] font-bold text-card-foreground">
+                📘 Détail des majorations
+              </p>
+              <dl className="mt-2 space-y-1.5 text-[12px]">
                 <div className="flex justify-between gap-2">
-                  <dt className="text-[#8db8ff]">Heures suppl. ({hoursLabel(estimate.overtimeHours)}, +{Math.round(economy.overtimeMult * 100)}%)</dt>
-                  <dd className="font-semibold text-[#8db8ff]">{eur.format(estimate.hsPay)}</dd>
+                  <dt className="text-muted-foreground">
+                    Salaire de base ({estimate ? hoursLabel(estimate.totalHours - estimate.overtimeHours) : "—"})
+                  </dt>
+                  <dd className="tnum font-semibold text-card-foreground">{estimate ? eur.format(estimate.base) : "—"}</dd>
                 </div>
-              )}
-              <div className="flex justify-between gap-2">
-                <dt className="text-white/55">Majoration dimanche</dt>
-                <dd className="font-semibold">+ {estimate ? eur.format(estimate.sundayBonus) : "—"}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-white/55">Majoration nuit</dt>
-                <dd className="font-semibold">+ {estimate ? eur.format(estimate.nightBonus) : "—"}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-white/55">Majoration férié</dt>
-                <dd className="font-semibold">+ {estimate ? eur.format(estimate.holidayBonus) : "—"}</dd>
-              </div>
-            </dl>
-          </div>
+                {estimate && estimate.overtimeHours > 0 && (
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-[#1677ff]">
+                      Heures suppl. ({hoursLabel(estimate.overtimeHours)}, +{Math.round(economy.overtimeMult * 100)}%)
+                    </dt>
+                    <dd className="tnum font-semibold text-[#1677ff]">{eur.format(estimate.hsPay)}</dd>
+                  </div>
+                )}
+                <div className="flex justify-between gap-2">
+                  <dt className="text-muted-foreground">Majoration dimanche</dt>
+                  <dd className="tnum font-semibold text-card-foreground">+ {estimate ? eur.format(estimate.sundayBonus) : "—"}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-muted-foreground">Majoration nuit</dt>
+                  <dd className="tnum font-semibold text-card-foreground">+ {estimate ? eur.format(estimate.nightBonus) : "—"}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-muted-foreground">Majoration férié</dt>
+                  <dd className="tnum font-semibold text-card-foreground">+ {estimate ? eur.format(estimate.holidayBonus) : "—"}</dd>
+                </div>
+              </dl>
+            </div>
 
-          {detected.map((d) => (
-            <p key={d} className="mt-2 rounded-xl bg-emerald-500/10 p-3 text-[11px] leading-snug text-emerald-300">
-              ☀️ {d}
-            </p>
-          ))}
+            {detected.map((d) => (
+              <Alert key={d} type="success" showIcon icon={<InfoCircleOutlined />} title={d} className="text-[11px]" />
+            ))}
 
-          <div className="mt-2 flex items-center gap-2.5 rounded-xl bg-[#6d3fd4]/25 p-3.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#6d3fd4] text-[15px]">📅</span>
-            <p className="text-[11.5px] leading-snug text-white/80">Vous pouvez encore ajouter cette vacation à votre calendrier.</p>
+            <div className="flex items-center gap-2.5 rounded-lg bg-[#722ed1]/10 p-3.5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-premium text-[13px] text-white">
+                📅
+              </span>
+              <p className="text-[11.5px] leading-snug text-card-foreground">
+                Vous pouvez encore ajouter cette vacation à votre calendrier.
+              </p>
+            </div>
           </div>
-        </div>
+        </Card>
       </aside>
     </div>
   );

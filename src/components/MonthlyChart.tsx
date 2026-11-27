@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Card, Segmented, Tooltip } from "antd";
+import { BarChartOutlined } from "@ant-design/icons";
 import type { MonthPoint } from "@/app/(protected)/dashboard/dashboard-queries";
 import { brutToNet } from "@/lib/salary";
 
@@ -9,10 +11,10 @@ const eur2 = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR"
 
 type Mode = "brut" | "net" | "heures";
 
-const modes: { key: Mode; label: string }[] = [
-  { key: "brut", label: "Brut" },
-  { key: "net", label: "Net" },
-  { key: "heures", label: "Heures" },
+const modes: { value: Mode; label: string }[] = [
+  { value: "brut", label: "Brut" },
+  { value: "net", label: "Net" },
+  { value: "heures", label: "Heures" },
 ];
 
 function hoursLabel(h: number) {
@@ -24,8 +26,15 @@ function hoursLabel(h: number) {
   return `${hh}h${String(mm).padStart(2, "0")}`;
 }
 
+/** Libellé d'axe : € en mode argent, heures en mode heures. */
+function axisLabel(v: number, mode: Mode) {
+  if (mode === "heures") return `${Math.round(v)} h`;
+  return `${Math.round(v).toLocaleString("fr-FR")} €`;
+}
+
 export function MonthlyChart({ points, netRatio }: { points: MonthPoint[]; netRatio: number }) {
   const [mode, setMode] = useState<Mode>("brut");
+  const [hover, setHover] = useState<number | null>(null);
 
   const value = (p: MonthPoint) => (mode === "heures" ? p.hours : mode === "net" ? brutToNet(p.pay, netRatio) : p.pay);
   const max = Math.max(1, ...points.map(value));
@@ -35,51 +44,40 @@ export function MonthlyChart({ points, netRatio }: { points: MonthPoint[]; netRa
     return `${eur0.format(value(p))} €`.replace("€€", "€");
   };
 
-  const ticks = [2000, 1500, 1500, 1000, 500];
+  const ticks = [1, 0.75, 0.5, 0.25, 0].map((f) => max * f);
 
   return (
-    <section className="motion-safe:animate-[card-in_500ms_ease-out_both] rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(16,42,80,0.06)] sm:p-6 dark:shadow-none">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-white">
-            <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
-              <path d="M12 2a10 10 0 1 0 10 10c0-.34-.02-.67-.05-1L14 19l-2-6-6-2 8-7c-.33-.03-.66-.05-1-.05z" opacity=".9" />
-              <circle cx="18.5" cy="5.5" r="1.6" fill="white" />
-            </svg>
+    <Card
+      className="mt-4 motion-safe:animate-[card-in_500ms_ease-out_both]"
+      title={
+        <span className="flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-white">
+            <BarChartOutlined />
           </span>
           <span>
-            <span className="block text-[15px] font-bold text-card-foreground">Évolution des revenus</span>
-            <span className="block text-[12px] text-muted-foreground">
-              {mode === "heures" ? "Heures pointées / mois" : mode === "net" ? "Salaire net estimé / mois" : "Salaire brut estimé / mois"}
+            <span className="block text-[15px] font-semibold leading-tight">Évolution des revenus</span>
+            <span className="block text-[12px] font-normal text-muted-foreground">
+              {mode === "heures"
+                ? "Heures pointées / mois"
+                : mode === "net"
+                  ? "Salaire net estimé / mois"
+                  : "Salaire brut estimé / mois"}
             </span>
           </span>
-        </div>
-        <div className="flex gap-1 rounded-full bg-muted p-1">
-          {modes.map((m) => (
-            <button
-              key={m.key}
-              type="button"
-              onClick={() => setMode(m.key)}
-              aria-pressed={mode === m.key}
-              className={`rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
-                mode === m.key ? "bg-accent text-white shadow-sm" : "text-muted-foreground hover:text-card-foreground"
-              }`}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
+        </span>
+      }
+      extra={<Segmented options={modes} value={mode} onChange={(v) => setMode(v as Mode)} />}
+    >
       {points.every((p) => p.count === 0) ? (
-        <p className="mt-4 text-sm text-muted-foreground">Pas encore de données. Pointe des vacations pour voir ta courbe ici.</p>
+        <p className="text-sm text-muted-foreground">
+          Pas encore de données. Pointe des vacations pour voir ta courbe ici.
+        </p>
       ) : (
-        <div className="mt-5 flex gap-2">
-          <div className="tnum flex w-11 flex-col justify-between pb-6.5 pt-4.5 text-right text-[10.5px] leading-none text-muted-foreground">
+        <div className="flex gap-2">
+          <div className="tnum flex w-14 flex-col justify-between pb-6.5 pt-4.5 text-right text-[10.5px] leading-none text-muted-foreground">
             {ticks.map((t, i) => (
-              <span key={i}>{t.toLocaleString("fr-FR")} €</span>
+              <span key={i}>{axisLabel(t, mode)}</span>
             ))}
-            <span>0 €</span>
           </div>
           <div className="grid flex-1 grid-cols-6 items-end gap-2 sm:gap-3" role="img" aria-label={`Évolution ${mode} par mois`}>
             {points.map((p, i) => {
@@ -87,20 +85,55 @@ export function MonthlyChart({ points, netRatio }: { points: MonthPoint[]; netRa
               const height = p.count === 0 ? 3 : Math.max(10, Math.round((v / max) * 148));
               const isSept = i === points.length - 2;
               const isCurrent = i === points.length - 1;
+              const active = hover === i;
               return (
                 <div
                   key={p.key}
-                  className="group flex min-w-0 flex-col items-center gap-1.5"
-                  title={`${p.label} : ${hoursLabel(p.hours)} · ${eur2.format(p.pay)} brut`}
+                  className="group relative flex min-w-0 flex-col items-center gap-1.5"
+                  role="img"
+                  aria-label={`${p.label} : ${p.count} vacation${p.count > 1 ? "s" : ""}, ${hoursLabel(p.hours)}, ${eur2.format(p.pay)} brut`}
+                  onMouseEnter={() => setHover(i)}
+                  onMouseLeave={() => setHover((h) => (h === i ? null : h))}
                 >
-                  <span className="tnum h-4 text-[10.5px] font-bold text-card-foreground">{p.count > 0 ? topLabel(p) : "0 €"}</span>
+                  <Tooltip
+                    placement="top"
+                    mouseEnterDelay={0}
+                    title={
+                      <div className="min-w-[168px] text-[12px]">
+                        <p className="mb-1 font-semibold capitalize">{p.label}</p>
+                        <div className="space-y-0.5">
+                          <div className="flex justify-between gap-4">
+                            <span style={{ color: "rgba(255,255,255,0.65)" }}>Brut</span>
+                            <span className="tnum font-semibold">{eur2.format(p.pay)}</span>
+                          </div>
+                          <div className="flex justify-between gap-4">
+                            <span style={{ color: "rgba(255,255,255,0.65)" }}>Net</span>
+                            <span className="tnum font-semibold">{eur2.format(brutToNet(p.pay, netRatio))}</span>
+                          </div>
+                          <div className="flex justify-between gap-4">
+                            <span style={{ color: "rgba(255,255,255,0.65)" }}>Heures</span>
+                            <span className="tnum font-semibold">{hoursLabel(p.hours)}</span>
+                          </div>
+                          <div className="flex justify-between gap-4">
+                            <span style={{ color: "rgba(255,255,255,0.65)" }}>Vacations</span>
+                            <span className="tnum font-semibold">{p.count}</span>
+                          </div>
+                        </div>
+                      </div>
+                    }
+                  >
+                    <span className={`tnum h-4 text-[10.5px] transition ${active ? "font-extrabold" : "font-bold"} text-card-foreground`}>
+                      {p.count > 0 ? topLabel(p) : "0 €"}
+                    </span>
+                  </Tooltip>
+
                   <div className="flex h-37.5 w-full items-end rounded-md bg-muted/70">
                     <div
                       style={{ height: `${height}px` }}
-                      className={`w-full rounded-md transition-[height] duration-500 ease-out ${
+                      className={`w-full rounded-md transition-[height,background-color] duration-500 ease-out ${
                         p.count === 0
                           ? "bg-accent/25"
-                          : isCurrent
+                          : isCurrent || active
                             ? "bg-accent"
                             : isSept
                               ? "bg-accent/50"
@@ -108,7 +141,11 @@ export function MonthlyChart({ points, netRatio }: { points: MonthPoint[]; netRa
                       }`}
                     />
                   </div>
-                  <span className={`text-[11px] capitalize ${isCurrent || isSept ? "font-semibold text-card-foreground" : "text-muted-foreground"}`}>
+                  <span
+                    className={`text-[11px] capitalize transition ${
+                      isCurrent || isSept || active ? "font-semibold text-card-foreground" : "text-muted-foreground"
+                    }`}
+                  >
                     {p.label}
                   </span>
                 </div>
@@ -117,6 +154,6 @@ export function MonthlyChart({ points, netRatio }: { points: MonthPoint[]; netRa
           </div>
         </div>
       )}
-    </section>
+    </Card>
   );
 }

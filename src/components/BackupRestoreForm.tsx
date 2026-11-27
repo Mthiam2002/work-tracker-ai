@@ -44,7 +44,7 @@ export function BackupRestoreForm() {
         type="file"
         accept="application/json,.json"
         onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-        className="w-full rounded-2xl border border-dashed border-border bg-muted/60 px-4 py-4 text-sm text-muted-foreground file:mr-4 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-accent/90 dark:border-white/15 dark:text-muted-foreground"
+        className="w-full rounded-2xl border border-dashed border-border bg-muted/60 px-4 py-4 text-sm text-muted-foreground file:mr-4 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-accent/90"
       />
       <button
         type="submit"
@@ -54,7 +54,7 @@ export function BackupRestoreForm() {
         {isPending ? "Restauration..." : "Restaurer"}
       </button>
       {message && (
-        <p className={`rounded-2xl px-4 py-3 text-sm ${isError ? "bg-loss/12 text-loss dark:bg-loss/20 dark:text-loss" : "bg-profit/12 text-profit dark:bg-profit/20 dark:text-profit"}`}>
+        <p className={`rounded-2xl px-4 py-3 text-sm ${isError ? "bg-loss/12 text-loss" : "bg-profit/12 text-profit"}`}>
           {message}
         </p>
       )}

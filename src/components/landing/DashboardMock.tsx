@@ -1,12 +1,13 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { Card, Tag } from "antd";
 import { CountUp } from "@/components/CountUp";
 
 /**
  * Maquette animée du tableau de bord (aperçu produit dans le hero).
- * Thème forcé en sombre (.theme-dark) : le hero reste sombre quel que
- * soit le thème système du visiteur.
+ * Suit le thème global (clair par défaut).
+ * Reconstruite avec les vrais composants Ant Design : Card, Tag.
  */
 
 const NAV = [
@@ -50,7 +51,7 @@ export function DashboardMock() {
     <div
       role="img"
       aria-label="Aperçu du tableau de bord Work Tracker : heures, brut et net du mois, graphique des revenus et dernières vacations"
-      className="theme-dark overflow-hidden rounded-2xl border border-white/12 bg-card text-card-foreground shadow-[0_30px_70px_-20px_rgba(0,0,0,0.65)]"
+      className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-[0_30px_70px_-20px_rgba(0,0,0,0.15)]"
     >
       {/* Barre de titre façon app */}
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
@@ -64,7 +65,7 @@ export function DashboardMock() {
         {/* Sidebar */}
         <aside className="hidden w-[152px] shrink-0 border-r border-border p-3 sm:block">
           <div className="flex items-center gap-2 px-2 py-1.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-accent">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-accent">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="h-3.5 w-3.5 text-white">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" strokeLinecap="round" />
@@ -77,7 +78,7 @@ export function DashboardMock() {
               <motion.span
                 key={n.label}
                 {...rise(i)}
-                className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-[11.5px] font-semibold ${
+                className={`flex items-center gap-2 rounded-md px-2.5 py-2 text-[11.5px] font-semibold ${
                   n.active ? "bg-accent text-white" : "text-muted-foreground"
                 }`}
               >
@@ -99,40 +100,40 @@ export function DashboardMock() {
               </p>
               <p className="mt-0.5 text-[15px] font-extrabold">Novembre 2026</p>
             </div>
-            <span className="hidden rounded-full bg-accent px-3.5 py-1.5 text-[11px] font-semibold text-white sm:block">
+            <Tag color="blue" className="hidden sm:block">
               + Vacation
-            </span>
+            </Tag>
           </div>
 
           {/* Stat cards avec compteurs */}
           <div className="mt-3 grid grid-cols-3 gap-2.5">
-            <motion.div {...rise(0)} className="rounded-xl border border-border bg-background/60 p-3">
+            <Card size="small" className="p-3" {...rise(0)}>
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Heures</p>
               <p className="tnum mt-1 text-[19px] font-extrabold leading-none">
                 <CountUp value={48} kind="hours" />
               </p>
-            </motion.div>
-            <motion.div {...rise(1)} className="rounded-xl border border-border bg-background/60 p-3">
+            </Card>
+            <Card size="small" className="p-3" {...rise(1)}>
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Brut</p>
               <p className="tnum mt-1 text-[19px] font-extrabold leading-none text-profit">
                 <CountUp value={793.15} kind="currency" />
               </p>
-            </motion.div>
-            <motion.div {...rise(2)} className="rounded-xl border border-border bg-background/60 p-3">
+            </Card>
+            <Card size="small" className="p-3" {...rise(2)}>
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Net</p>
               <p className="tnum mt-1 text-[19px] font-extrabold leading-none text-accent">
                 <CountUp value={618.66} kind="currency" />
               </p>
-            </motion.div>
+            </Card>
           </div>
 
           {/* Chart */}
-          <div className="mt-3 rounded-xl border border-border bg-background/60 p-3">
+          <Card size="small" className="mt-3 p-3">
             <div className="flex items-center justify-between">
               <p className="text-[11.5px] font-bold">Évolution des revenus</p>
-              <span className="rounded-full bg-muted px-2.5 py-1 text-[9.5px] font-semibold text-muted-foreground">
+              <Tag color="blue" className="m-0 text-[9.5px]">
                 Brut
-              </span>
+              </Tag>
             </div>
             <div className="mt-3 flex h-[74px] items-end gap-2">
               {MONTHS.map((mo, i) => (
@@ -154,27 +155,29 @@ export function DashboardMock() {
                 </div>
               ))}
             </div>
-          </div>
+          </Card>
 
           {/* Dernières vacations */}
-          <div className="mt-3 divide-y divide-border rounded-xl border border-border bg-background/60">
-            {ROWS.map((r, i) => (
-              <motion.div key={r.day} {...rise(3 + i)} className="flex items-center gap-3 px-3 py-2.5">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-[9.5px] font-bold text-white">
-                  {r.day.split(" ")[1]}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="tnum block truncate text-[11.5px] font-bold">
-                    {r.hours} · {r.pay}
+          <Card size="small" className="mt-3">
+            <div className="divide-y divide-border">
+              {ROWS.map((r, i) => (
+                <motion.div key={r.day} {...rise(3 + i)} className="flex items-center gap-3 px-3 py-2.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-[9.5px] font-bold text-white">
+                    {r.day.split(" ")[1]}
                   </span>
-                  <span className="tnum block text-[10px] text-muted-foreground">{r.time}</span>
-                </span>
-                <span className="rounded-md bg-muted px-2 py-0.5 text-[9.5px] font-semibold text-muted-foreground">
-                  {r.tag}
-                </span>
-              </motion.div>
-            ))}
-          </div>
+                  <span className="min-w-0 flex-1">
+                    <span className="tnum block truncate text-[11.5px] font-bold">
+                      {r.hours} · {r.pay}
+                    </span>
+                    <span className="tnum block text-[10px] text-muted-foreground">{r.time}</span>
+                  </span>
+                  <Tag color={r.tag === "Nuit" ? "purple" : "blue"} className="tnum m-0 text-[9.5px] font-semibold">
+                    {r.tag}
+                  </Tag>
+                </motion.div>
+              ))}
+            </div>
+          </Card>
         </div>
       </div>
     </div>

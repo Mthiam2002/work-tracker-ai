@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { Button, Card, Segmented } from "antd";
+import { CalendarOutlined, LeftOutlined, PlusOutlined, RightOutlined } from "@ant-design/icons";
 import { brutToNet } from "@/lib/salary";
 
 const eur = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
@@ -158,55 +160,50 @@ export function CalendarView({
   return (
     <>
       {/* Carte grille + toolbar */}
-      <section className="motion-safe:animate-[card-in_500ms_ease-out_both] rounded-2xl border border-border bg-card p-3 shadow-[0_1px_2px_rgba(16,42,80,0.08)] sm:p-5 dark:shadow-none">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="flex items-center gap-1.5">
+      <Card
+        className="motion-safe:animate-[card-in_500ms_ease-out_both]"
+        title={
+          <span className="flex items-center gap-2">
             <Link
               href={prevHref}
               aria-label="Mois précédent"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/10 text-[16px] font-bold text-card-foreground transition hover:bg-accent/15"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-[15px] font-bold text-card-foreground transition hover:bg-[#1677ff]/10 hover:text-[#1677ff]"
             >
-              ‹
+              <LeftOutlined />
             </Link>
-            <span className="flex items-center gap-2 rounded-full bg-accent/10 px-4 py-2 text-[13px] font-bold text-card-foreground">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4">
-                <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
-                <path d="M3 9.5h18M8 2.5v4M16 2.5v4" strokeLinecap="round" />
-              </svg>
+            <span className="flex items-center gap-2 rounded-full bg-[#1677ff]/10 px-4 py-1.5 text-[13px] font-bold text-card-foreground">
+              <CalendarOutlined className="text-[#1677ff]" />
               {monthLabel}
             </span>
             <Link
               href={nextHref}
               aria-label="Mois suivant"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/10 text-[16px] font-bold text-card-foreground transition hover:bg-accent/15"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-[15px] font-bold text-card-foreground transition hover:bg-[#1677ff]/10 hover:text-[#1677ff]"
             >
-              ›
+              <RightOutlined />
             </Link>
           </span>
-
-          <span className="mx-auto flex gap-1 rounded-full bg-muted p-1">
-            {(["mois", "semaine", "jour"] as View[]).map((v) => (
-              <button
-                key={v}
-                type="button"
-                onClick={() => setView(v)}
-                aria-pressed={view === v}
-                className={`rounded-full px-4 py-1.5 text-[12px] font-semibold capitalize transition ${
-                  view === v ? "bg-accent text-white shadow-sm" : "text-muted-foreground hover:text-card-foreground"
-                }`}
-              >
-                {v === "mois" ? "Mois" : v === "semaine" ? "Semaine" : "Jour"}
-              </button>
-            ))}
+        }
+        extra={
+          <span className="flex items-center gap-2">
+            <Segmented
+              value={view}
+              onChange={(v) => setView(v as View)}
+              options={[
+                { value: "mois", label: "Mois" },
+                { value: "semaine", label: "Semaine" },
+                { value: "jour", label: "Jour" },
+              ]}
+            />
+            <Link href="/shifts/new">
+              <Button type="primary" icon={<PlusOutlined />}>
+                Ajouter une vacation
+              </Button>
+            </Link>
           </span>
-
-          <Link
-            href="/shifts/new"
-            className="rounded-full bg-accent px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-sm transition hover:bg-accent/90"
-          >
-            + Ajouter une vacation
-          </Link>
-        </div>
+        }
+      >
+        <>
 
         {view === "mois" && (
           <>
@@ -234,7 +231,7 @@ export function CalendarView({
                           ? "border-accent bg-accent/10 ring-2 ring-accent/40"
                           : cellShifts.length > 0
                             ? "border-accent/30 bg-card hover:border-accent/60"
-                            : "border-border bg-card hover:border-border dark:bg-zinc-950 dark:border-white/10"
+                            : "border-border bg-card hover:border-border"
                     }`}
                   >
                     <span className={`text-[11px] font-semibold sm:text-[12.5px] ${c.inMonth ? "text-card-foreground" : "text-muted-foreground"}`}>
@@ -267,7 +264,7 @@ export function CalendarView({
               >
                 ← Semaine préc.
               </button>
-              <p className="text-[12.5px] font-semibold text-card-foreground dark:text-zinc-300">
+              <p className="text-[12.5px] font-semibold text-card-foreground">
                 Sem. du {fmtLong(weekCells[0].iso)} au {fmtLong(weekCells[6].iso)}
               </p>
               <button
@@ -290,7 +287,7 @@ export function CalendarView({
                     className={`min-h-[110px] rounded-xl border p-1.5 text-left align-top transition sm:min-h-[150px] sm:p-2 ${
                       selected
                         ? "border-accent bg-accent/10 ring-2 ring-accent/40"
-                        : "border-border bg-card hover:border-border dark:bg-zinc-950 dark:border-white/10"
+                        : "border-border bg-card hover:border-border"
                     } ${c.inMonth ? "" : "opacity-55"}`}
                   >
                     <span className="block text-[10.5px] font-medium text-muted-foreground">{WEEKDAYS[(new Date(`${c.iso}T12:00:00Z`).getUTCDay() + 6) % 7]}</span>
@@ -313,7 +310,7 @@ export function CalendarView({
         {view === "jour" && (
           <>
             <div className="mt-4 flex items-center justify-between">
-              <h2 className="text-[12.5px] font-semibold text-card-foreground dark:text-zinc-300">
+              <h2 className="text-[12.5px] font-semibold text-card-foreground">
                 {fmtLong(selectedISO)}
               </h2>
               <Link
@@ -344,7 +341,8 @@ export function CalendarView({
             </div>
           </>
         )}
-      </section>
+        </>
+      </Card>
     </>
   );
 }

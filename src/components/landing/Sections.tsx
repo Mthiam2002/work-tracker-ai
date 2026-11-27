@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { Button, Card } from "antd";
 import { CountUp } from "@/components/CountUp";
 
 const rise = {
@@ -29,7 +29,7 @@ const STATS = [
 
 export function StatsBand() {
   return (
-    <section className="theme-light border-b border-border bg-background px-6 py-12">
+    <section className="border-b border-border bg-background px-6 py-12">
       <motion.div
         variants={grid}
         initial="hidden"
@@ -41,12 +41,14 @@ export function StatsBand() {
           <motion.div
             key={s.label}
             variants={rise}
-            className="rounded-2xl border border-border bg-card p-5 text-center shadow-[0_1px_2px_rgba(16,42,80,0.06)]"
+            className="rounded-lg border border-border bg-card p-5 text-center"
           >
-            <p className="tnum text-[30px] font-extrabold leading-none text-card-foreground">
-              <CountUp value={s.value} kind={s.kind} duration={1400} />
-            </p>
-            <p className="mt-2 text-[12.5px] leading-snug text-muted-foreground">{s.label}</p>
+            <Card size="small" styles={{ body: { padding: 0, background: "transparent" } }} className="border-0 shadow-none">
+              <p className="tnum text-[30px] font-extrabold leading-none text-card-foreground">
+                <CountUp value={s.value} kind={s.kind} duration={1400} />
+              </p>
+              <p className="mt-2 text-[12.5px] leading-snug text-muted-foreground">{s.label}</p>
+            </Card>
           </motion.div>
         ))}
       </motion.div>
@@ -120,7 +122,7 @@ const FEATURES = [
 export function Features() {
   const reduce = useReducedMotion();
   return (
-    <section className="theme-light bg-background px-6 py-16 sm:py-20">
+    <section className="bg-background px-6 py-16 sm:py-20">
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -147,19 +149,17 @@ export function Features() {
         className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
         {FEATURES.map((f) => (
-          <motion.article
+          <Card
             key={f.title}
-            variants={rise}
-            whileHover={reduce ? undefined : { y: -7 }}
-            transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            className="group rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_rgba(16,42,80,0.06)] transition hover:border-accent/40 hover:shadow-[0_14px_34px_-14px_rgba(16,42,80,0.3)]"
+            className="group transition-all duration-300 hover:shadow-[0_14px_34px_-14px_rgba(16,42,80,0.3)] hover:border-[#1677ff]/40"
+            hoverable
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-white">
               {f.icon}
-            </span>
+            </div>
             <h3 className="mt-4 text-[15px] font-bold tracking-tight text-card-foreground">{f.title}</h3>
             <p className="mt-1.5 text-[13.5px] leading-6 text-muted-foreground">{f.text}</p>
-          </motion.article>
+          </Card>
         ))}
       </motion.div>
     </section>
@@ -193,7 +193,7 @@ export function Steps() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
 
   return (
-    <section className="theme-light border-y border-border bg-card px-6 py-16 sm:py-20">
+    <section className="border-y border-border bg-card px-6 py-16 sm:py-20">
       <div className="mx-auto max-w-5xl">
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 text-[11.5px] font-semibold text-white">
@@ -255,7 +255,7 @@ const DOT_TONES = ["", "bg-accent", "bg-profit", "bg-premium", "bg-accent"];
 export function Preview() {
   const reduce = useReducedMotion();
   return (
-    <section className="theme-light bg-background px-6 py-16 sm:py-20">
+    <section className="bg-background px-6 py-16 sm:py-20">
       <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2">
         <motion.div
           initial={reduce ? false : { opacity: 0, x: -28 }}
@@ -288,22 +288,13 @@ export function Preview() {
               </motion.li>
             ))}
           </ul>
-          <Link
-            href="/sign-up"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:scale-[1.03] hover:bg-accent/90"
-          >
+          <Button type="primary" href="/sign-up" className="mt-7">
             Commencer gratuitement →
-          </Link>
+          </Button>
         </motion.div>
 
         {/* Miniature calendrier */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 34, rotate: -1.5 }}
-          whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-          viewport={inView}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-2xl border border-border bg-card p-5 shadow-[0_14px_40px_-20px_rgba(16,42,80,0.45)]"
-        >
+        <Card className="rounded-lg p-5 shadow-[0_14px_40px_-20px_rgba(16,42,80,0.45)]">
           <div className="flex items-center justify-between">
             <p className="text-[14px] font-bold text-card-foreground">Novembre 2026</p>
             <span className="flex gap-1.5 text-muted-foreground">
@@ -324,7 +315,7 @@ export function Preview() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={inView}
                 transition={{ duration: 0.3, delay: 0.25 + i * 0.015 }}
-                className="flex aspect-square flex-col items-center justify-center rounded-lg border border-border bg-background text-[11px] font-semibold text-muted-foreground"
+                className="flex aspect-square flex-col items-center justify-center rounded-md border border-border bg-background text-[11px] font-semibold text-muted-foreground"
               >
                 {i + 1}
                 {v > 0 && <span className={`mt-1 h-1.5 w-1.5 rounded-full ${DOT_TONES[v]}`} />}
@@ -342,7 +333,7 @@ export function Preview() {
               <span className="h-1.5 w-1.5 rounded-full bg-premium" /> Nuit / majeur
             </span>
           </div>
-        </motion.div>
+        </Card>
       </div>
     </section>
   );
@@ -355,12 +346,12 @@ export function FinalCTA() {
   const reduce = useReducedMotion();
   return (
     <section
-      className="relative overflow-hidden px-6 py-16 sm:py-20"
+      className="relative overflow-hidden border-t border-border px-6 py-16 sm:py-20"
       style={{ background: "linear-gradient(120deg, var(--hero-from) 0%, var(--hero-to) 100%)" }}
     >
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/35 blur-[100px]"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-[100px]"
         animate={reduce ? undefined : { x: [0, -50, 0], y: [0, 40, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -372,26 +363,20 @@ export function FinalCTA() {
         className="relative mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left"
       >
         <div>
-          <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-white sm:text-[30px]">
+          <h2 className="text-[26px] font-extrabold leading-tight tracking-tight text-card-foreground sm:text-[30px]">
             Prêt à pointer ta prochaine vacation ?
           </h2>
-          <p className="mt-2 text-[14.5px] text-white/65">
+          <p className="mt-2 text-[14.5px] text-muted-foreground">
             2 minutes suffisent pour créer ton compte et ajouter ta première heure.
           </p>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-          <Link
-            href="/sign-up"
-            className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition hover:scale-[1.03] hover:bg-white/90"
-          >
+          <Button type="primary" href="/sign-up" className="px-7 py-3.5 text-sm font-semibold">
             Créer un compte
-          </Link>
-          <Link
-            href="/sign-in"
-            className="rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition hover:scale-[1.03] hover:bg-white/10"
-          >
+          </Button>
+          <Button href="/sign-in" className="px-7 py-3.5 text-sm font-semibold border border-border bg-card text-card-foreground">
             Se connecter
-          </Link>
+          </Button>
         </div>
       </motion.div>
     </section>

@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Fira_Sans, Fira_Code } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { AntdProvider } from "@/components/AntdProvider";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 
 const firaSans = Fira_Sans({
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2563eb",
+  themeColor: "#1677ff",
 };
 
 export default function RootLayout({
@@ -45,7 +47,11 @@ export default function RootLayout({
       <body className={`${firaSans.variable} ${firaCode.variable}`}>
         <ServiceWorkerRegister />
         <ThemeProvider>
-          <ClerkProvider>{children}</ClerkProvider>
+          <ClerkProvider>
+            <AntdRegistry>
+              <AntdProvider>{children}</AntdProvider>
+            </AntdRegistry>
+          </ClerkProvider>
         </ThemeProvider>
       </body>
     </html>

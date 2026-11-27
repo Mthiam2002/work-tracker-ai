@@ -73,7 +73,7 @@ export default async function CalendarPage({
         {/* Hero */}
         <section
           className="relative overflow-hidden rounded-2xl text-white shadow-[0_1px_2px_rgba(16,42,80,0.12)] motion-safe:animate-[card-in_500ms_ease-out_both]"
-          style={{ background: "linear-gradient(120deg, var(--hero-from) 0%, var(--hero-to) 100%)" }}
+          style={{ background: "linear-gradient(120deg, var(--panel-from) 0%, var(--panel-to) 100%)" }}
         >
           <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent/30 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-premium/20 blur-3xl" />
@@ -134,7 +134,7 @@ export default async function CalendarPage({
         </div>
 
         {/* Prochains jours */}
-        <section className="motion-safe:animate-[card-in_500ms_ease-out_both] mt-4 rounded-2xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(16,42,80,0.06)] dark:shadow-none">
+        <section className="motion-safe:animate-[card-in_500ms_ease-out_both] mt-4 rounded-2xl border border-border bg-card p-4 shadow-[0_1px_2px_rgba(16,42,80,0.06)]">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-[14px] font-bold text-card-foreground">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4 text-accent">

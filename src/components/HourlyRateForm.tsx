@@ -73,7 +73,7 @@ export function HourlyRateForm({ initialRate }: { initialRate: number }) {
       {message && (
         <p
           className={`rounded-2xl px-4 py-3 text-sm ${
-            isError ? "bg-loss/12 text-loss dark:bg-loss/20 dark:text-loss" : "bg-profit/12 text-profit dark:bg-profit/20 dark:text-profit"
+            isError ? "bg-loss/12 text-loss" : "bg-profit/12 text-profit"
           }`}
         >
           {message}
