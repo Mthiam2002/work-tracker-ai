@@ -11,7 +11,7 @@ export default async function PayslipUploadPage() {
         <div className="flex flex-wrap gap-2.5">
           <Link
             href="/payslips"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-[12.5px] font-medium text-card-foreground transition hover:border-[#1677ff]/50 hover:text-[#1677ff]"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-[12.5px] font-medium text-card-foreground transition hover:border-accent/50 hover:text-accent-text"
           >
             Retour aux bulletins
           </Link>
@@ -30,7 +30,7 @@ export default async function PayslipUploadPage() {
 
         <section className="mt-4 rounded-lg border border-border bg-card p-5 shadow-[0_1px_2px_rgba(16,42,80,0.06)]">
           <PayslipUploadForm />
-          <Link href="/payslips" className="mt-5 inline-block text-[12px] font-medium text-[#1677ff] transition hover:underline">
+          <Link href="/payslips" className="mt-5 inline-block text-[12px] font-medium text-accent-text transition hover:underline">
             Voir mes bulletins →
           </Link>
         </section>

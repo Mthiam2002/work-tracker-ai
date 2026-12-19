@@ -66,7 +66,7 @@ export function DashboardMock() {
         <aside className="hidden w-[152px] shrink-0 border-r border-border p-3 sm:block">
           <div className="flex items-center gap-2 px-2 py-1.5">
             <span className="flex h-6 w-6 items-center justify-center rounded-md bg-accent">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="h-3.5 w-3.5 text-white">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="h-3.5 w-3.5 text-on-accent">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" strokeLinecap="round" />
               </svg>
@@ -79,7 +79,7 @@ export function DashboardMock() {
                 key={n.label}
                 {...rise(i)}
                 className={`flex items-center gap-2 rounded-md px-2.5 py-2 text-[11.5px] font-semibold ${
-                  n.active ? "bg-accent text-white" : "text-muted-foreground"
+                  n.active ? "bg-accent text-on-accent" : "text-muted-foreground"
                 }`}
               >
                 <span
@@ -100,7 +100,7 @@ export function DashboardMock() {
               </p>
               <p className="mt-0.5 text-[15px] font-extrabold">Novembre 2026</p>
             </div>
-            <Tag color="blue" className="hidden sm:block">
+            <Tag color="orange" className="hidden sm:block">
               + Vacation
             </Tag>
           </div>
@@ -115,13 +115,13 @@ export function DashboardMock() {
             </Card>
             <Card size="small" className="p-3" {...rise(1)}>
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Brut</p>
-              <p className="tnum mt-1 text-[19px] font-extrabold leading-none text-profit">
+              <p className="tnum mt-1 text-[19px] font-extrabold leading-none text-profit-text">
                 <CountUp value={793.15} kind="currency" />
               </p>
             </Card>
             <Card size="small" className="p-3" {...rise(2)}>
               <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Net</p>
-              <p className="tnum mt-1 text-[19px] font-extrabold leading-none text-accent">
+              <p className="tnum mt-1 text-[19px] font-extrabold leading-none text-accent-text">
                 <CountUp value={618.66} kind="currency" />
               </p>
             </Card>
@@ -131,7 +131,7 @@ export function DashboardMock() {
           <Card size="small" className="mt-3 p-3">
             <div className="flex items-center justify-between">
               <p className="text-[11.5px] font-bold">Évolution des revenus</p>
-              <Tag color="blue" className="m-0 text-[9.5px]">
+              <Tag color="orange" className="m-0 text-[9.5px]">
                 Brut
               </Tag>
             </div>
@@ -162,7 +162,7 @@ export function DashboardMock() {
             <div className="divide-y divide-border">
               {ROWS.map((r, i) => (
                 <motion.div key={r.day} {...rise(3 + i)} className="flex items-center gap-3 px-3 py-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-[9.5px] font-bold text-white">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-[9.5px] font-bold text-on-accent">
                     {r.day.split(" ")[1]}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -171,7 +171,7 @@ export function DashboardMock() {
                     </span>
                     <span className="tnum block text-[10px] text-muted-foreground">{r.time}</span>
                   </span>
-                  <Tag color={r.tag === "Nuit" ? "purple" : "blue"} className="tnum m-0 text-[9.5px] font-semibold">
+                  <Tag color={r.tag === "Nuit" ? "purple" : "orange"} className="tnum m-0 text-[9.5px] font-semibold">
                     {r.tag}
                   </Tag>
                 </motion.div>

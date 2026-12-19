@@ -65,7 +65,7 @@ export function HourlyRateForm({ initialRate }: { initialRate: number }) {
       <button
         type="submit"
         disabled={isPending}
-        className="flex h-11 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-white transition hover:bg-accent/90 disabled:opacity-50 sm:w-auto sm:px-7"
+        className="flex h-11 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-on-accent transition hover:bg-accent/90 disabled:opacity-50 sm:w-auto sm:px-7"
       >
         {isPending ? "Enregistrement..." : "Enregistrer"}
       </button>
@@ -73,7 +73,7 @@ export function HourlyRateForm({ initialRate }: { initialRate: number }) {
       {message && (
         <p
           className={`rounded-2xl px-4 py-3 text-sm ${
-            isError ? "bg-loss/12 text-loss" : "bg-profit/12 text-profit"
+            isError ? "bg-loss/12 text-loss-text" : "bg-profit/12 text-profit-text"
           }`}
         >
           {message}

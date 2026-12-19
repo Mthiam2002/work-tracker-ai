@@ -130,7 +130,7 @@ export function Features() {
         transition={{ duration: 0.6 }}
         className="mx-auto max-w-5xl text-center"
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11.5px] font-semibold text-accent">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11.5px] font-semibold text-accent-text">
           Fonctionnalités
         </span>
         <h2 className="mt-4 text-[30px] font-extrabold leading-tight tracking-tight text-card-foreground sm:text-[36px]">
@@ -151,10 +151,10 @@ export function Features() {
         {FEATURES.map((f) => (
           <Card
             key={f.title}
-            className="group transition-all duration-300 hover:shadow-[0_14px_34px_-14px_rgba(16,42,80,0.3)] hover:border-[#1677ff]/40"
+            className="group transition-all duration-300 hover:shadow-[0_14px_34px_-14px_rgba(16,42,80,0.3)] hover:border-accent/40"
             hoverable
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent-text transition group-hover:bg-accent group-hover:text-on-accent">
               {f.icon}
             </div>
             <h3 className="mt-4 text-[15px] font-bold tracking-tight text-card-foreground">{f.title}</h3>
@@ -196,7 +196,7 @@ export function Steps() {
     <section className="border-y border-border bg-card px-6 py-16 sm:py-20">
       <div className="mx-auto max-w-5xl">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 text-[11.5px] font-semibold text-white">
+          <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 text-[11.5px] font-semibold text-on-accent">
             Mode d&apos;emploi
           </span>
           <h2 className="mt-4 text-[30px] font-extrabold leading-tight tracking-tight text-card-foreground sm:text-[36px]">
@@ -222,7 +222,7 @@ export function Steps() {
           >
             {STEPS.map((s) => (
               <motion.li key={s.n} variants={rise} className="relative flex gap-5 sm:pl-14">
-                <span className="tnum absolute left-0 top-0 hidden h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-[13px] font-extrabold text-accent sm:flex">
+                <span className="tnum absolute left-0 top-0 hidden h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-[13px] font-extrabold text-accent-text sm:flex">
                   {s.n}
                 </span>
                 <div>
@@ -263,7 +263,7 @@ export function Preview() {
           viewport={inView}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11.5px] font-semibold text-accent">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-[11.5px] font-semibold text-accent-text">
             Ton quotidien
           </span>
           <h2 className="mt-4 text-[30px] font-extrabold leading-tight tracking-tight text-card-foreground sm:text-[34px]">
@@ -279,7 +279,7 @@ export function Preview() {
                 transition={{ duration: 0.45, delay: 0.1 + i * 0.08 }}
                 className="flex items-start gap-3 text-[14.5px] leading-6 text-muted-foreground"
               >
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-profit/15 text-profit">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-profit/15 text-profit-text">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} className="h-3 w-3">
                     <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

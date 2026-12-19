@@ -16,7 +16,7 @@ export function Topbar({ today }: { today: string }) {
       <Link
         href="/dashboard"
         aria-label="Tableau de bord"
-        className="flex h-9 w-9 items-center justify-center rounded-md bg-[#1677ff] text-white transition hover:bg-[#4096ff] lg:hidden"
+        className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#fb923c] to-[#ea580c] text-on-accent transition hover:brightness-110 lg:hidden"
       >
         <ClockCircleOutlined />
       </Link>
@@ -26,7 +26,7 @@ export function Topbar({ today }: { today: string }) {
           name="q"
           allowClear
           size="large"
-          prefix={<SearchOutlined style={{ color: "rgba(0, 0, 0, 0.45)" }} />}
+          prefix={<SearchOutlined style={{ color: "var(--muted-foreground)" }} />}
           placeholder="Rechercher une information, une période, ..."
           aria-label="Rechercher"
         />
@@ -35,8 +35,8 @@ export function Topbar({ today }: { today: string }) {
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
         <ThemeToggle />
         <LogoutButton />
-        <span className="hidden items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-[13px] text-card-foreground sm:flex">
-          <CalendarOutlined style={{ color: "rgba(0, 0, 0, 0.45)" }} />
+        <span className="hidden items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-[13px] font-medium text-card-foreground sm:flex">
+          <CalendarOutlined style={{ color: "var(--accent)" }} />
           {today}
         </span>
       </div>

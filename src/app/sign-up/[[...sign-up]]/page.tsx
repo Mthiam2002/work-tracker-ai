@@ -16,7 +16,7 @@ const clerkAppearance = {
     dividerText: "text-muted-foreground",
     formButtonPrimary:
       "rounded-full bg-accent hover:bg-accent/90 normal-case font-semibold transition shadow-[0_8px_20px_-8px_rgba(37,99,235,0.75)]",
-    footerActionLink: "text-accent hover:text-accent/80 font-medium",
+    footerActionLink: "text-accent-text hover:text-accent-text/80 font-medium",
     footerActionText: "text-muted-foreground",
     formFieldInput:
       "rounded-xl border-border bg-background text-card-foreground placeholder:text-muted-foreground focus:border-accent",

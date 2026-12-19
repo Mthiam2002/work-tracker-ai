@@ -81,7 +81,7 @@ export function ShiftsExplorer({ initial, netRatio, pageSize = 5 }: { initial: S
       key: "duree",
       width: 100,
       render: (_, s) => (
-        <Tag color="blue" className="tnum m-0">
+        <Tag color="orange" className="tnum m-0">
           {hoursLabel(s.totalHours)}
         </Tag>
       ),
@@ -122,7 +122,7 @@ export function ShiftsExplorer({ initial, netRatio, pageSize = 5 }: { initial: S
         <Input
           allowClear
           value={q}
-          prefix={<SearchOutlined style={{ color: "rgba(0, 0, 0, 0.45)" }} />}
+          prefix={<SearchOutlined style={{ color: "var(--muted-foreground)" }} />}
           placeholder="Rechercher une vacation, une date..."
           aria-label="Rechercher une vacation"
           onChange={(e) => {

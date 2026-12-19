@@ -39,10 +39,10 @@ export function ReminderSettingsForm({ initial }: { initial: { enabled: boolean;
           className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-[15px] text-card-foreground outline-none transition focus:border-accent focus:bg-card"
         />
       </div>
-      <button type="submit" disabled={isPending} className="flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition hover:bg-accent/90 disabled:opacity-50">
+      <button type="submit" disabled={isPending} className="flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-on-accent transition hover:bg-accent/90 disabled:opacity-50">
         {isPending ? "Enregistrement..." : "Enregistrer"}
       </button>
-      {message && <p className="rounded-2xl px-4 py-3 text-sm bg-profit/12 text-profit">{message}</p>}
+      {message && <p className="rounded-2xl px-4 py-3 text-sm bg-profit/12 text-profit-text">{message}</p>}
     </form>
   );
 }

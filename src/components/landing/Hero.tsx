@@ -64,7 +64,7 @@ export function Hero() {
           className="absolute inset-0 opacity-[0.35]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(22,119,255,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(22,119,255,0.18) 1px, transparent 1px)",
+              "linear-gradient(rgba(249,115,22,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,0.18) 1px, transparent 1px)",
             backgroundSize: "56px 56px",
             maskImage: "radial-gradient(ellipse 70% 60% at 50% 35%, black, transparent)",
           }}
@@ -96,7 +96,7 @@ export function Hero() {
           >
             Tes vacations de 12h,{" "}
             <motion.span
-              className="bg-gradient-to-r from-accent via-sky-500 to-[#0958d9] bg-clip-text text-transparent"
+              className="bg-gradient-to-r from-accent via-orange-400 to-[#ea580c] bg-clip-text text-transparent"
               style={{ backgroundSize: "220% 100%" }}
               animate={reduce ? undefined : { backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -119,7 +119,7 @@ export function Hero() {
               type="primary"
               href="/sign-up"
               size="large"
-              className="flex h-12 w-full items-center justify-center gap-2 text-[15px] font-semibold shadow-[0_10px_30px_-8px_rgba(22,119,255,0.7)] transition hover:bg-[#4096ff] active:scale-100 sm:w-auto"
+              className="flex h-12 w-full items-center justify-center gap-2 text-[15px] font-semibold shadow-[0_10px_30px_-8px_rgba(249,115,22,0.7)] transition hover:brightness-110 active:scale-100 sm:w-auto"
             >
               Créer un compte gratuit <span className="transition-transform group-hover:translate-x-1">→</span>
             </Button>

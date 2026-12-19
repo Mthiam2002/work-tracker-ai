@@ -27,7 +27,7 @@ export function PayslipsTable({ payslips, selectedYear }: { payslips: Payslip[];
       key: "fileName",
       render: (_, record) => (
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent-text">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
               <path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" strokeLinejoin="round" />
               <path d="M14 3v5h5" strokeLinecap="round" />
@@ -67,7 +67,7 @@ export function PayslipsTable({ payslips, selectedYear }: { payslips: Payslip[];
             href={`/api/payslips/${record.id}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="tnum px-3 py-1.5 rounded-lg border border-border text-xs font-medium text-card-foreground transition hover:bg-muted hover:text-[#1677ff]"
+            className="tnum px-3 py-1.5 rounded-lg border border-border text-xs font-medium text-card-foreground transition hover:bg-muted hover:text-accent-text"
           >
             Voir
           </Link>
@@ -94,7 +94,7 @@ export function PayslipsTable({ payslips, selectedYear }: { payslips: Payslip[];
         >
           <Link
             href="/payslips/upload"
-            className="mt-4 inline-flex rounded-lg bg-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-[#4096ff]"
+            className="mt-4 inline-flex rounded-lg bg-accent px-6 py-3 text-sm font-medium text-on-accent transition hover:brightness-110"
           >
             Téléverser un bulletin
           </Link>

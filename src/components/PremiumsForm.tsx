@@ -73,11 +73,11 @@ export function PremiumsForm({ initial }: { initial: { nightMult: number; sunday
         </div>
       </div>
       <p className="text-xs text-muted-foreground">Cumulables : une heure nuit + dimanche cumule les deux. HS : heures supplémentaires retenues sur une vacation (dernières heures). Défaut : 10% nuit, 10% dimanche, 100% férié, 25% HS, nuit 21h-6h.</p>
-      <button type="submit" disabled={isPending} className="flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition hover:bg-accent/90 disabled:opacity-50">
+      <button type="submit" disabled={isPending} className="flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-on-accent transition hover:bg-accent/90 disabled:opacity-50">
         {isPending ? "Enregistrement..." : "Enregistrer"}
       </button>
       {message && (
-        <p className={`rounded-2xl px-4 py-3 text-sm ${isError ? "bg-loss/12 text-loss" : "bg-profit/12 text-profit"}`}>{message}</p>
+        <p className={`rounded-2xl px-4 py-3 text-sm ${isError ? "bg-loss/12 text-loss-text" : "bg-profit/12 text-profit-text"}`}>{message}</p>
       )}
     </form>
   );

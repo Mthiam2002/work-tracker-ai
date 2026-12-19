@@ -56,8 +56,8 @@ export function AuthShell({
           <Button
             type="text"
             shape="circle"
-            className="h-9 w-9 shadow-[0_8px_20px_-8px_rgba(22,119,255,0.75)] transition group-hover:scale-105"
-            style={{ backgroundColor: "#1677ff", color: "#ffffff" }}
+            className="h-9 w-9 shadow-[0_8px_20px_-8px_rgba(249,115,22,0.75)] transition group-hover:scale-105"
+            style={{ backgroundColor: "#f97316", color: "#1c1917" }}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
               <circle cx="12" cy="12" r="9" />
@@ -96,7 +96,7 @@ export function AuthShell({
               className="absolute inset-0 opacity-40"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(22,119,255,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(22,119,255,0.18) 1px, transparent 1px)",
+                  "linear-gradient(rgba(249,115,22,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,0.18) 1px, transparent 1px)",
                 backgroundSize: "52px 52px",
                 maskImage: "radial-gradient(ellipse 80% 70% at 60% 20%, black, transparent)",
               }}
@@ -119,7 +119,7 @@ export function AuthShell({
               className="mt-6 max-w-md text-[32px] font-extrabold leading-[1.12] tracking-tight text-card-foreground"
             >
               Tes heures de travail,{" "}
-              <span className="bg-gradient-to-r from-accent via-sky-500 to-[#0958d9] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-accent via-orange-400 to-[#ea580c] bg-clip-text text-transparent">
                 enfin claires
               </span>{" "}
               et valorisées.
@@ -140,9 +140,9 @@ export function AuthShell({
                 key={p.title}
                 variants={item}
                 whileHover={reduce ? undefined : { x: 6 }}
-                className="flex gap-3.5 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:border-[#1677ff]/40"
+                className="flex gap-3.5 rounded-lg border border-border bg-card p-4 shadow-sm transition hover:border-accent/40"
               >
-                <span className="tnum flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent text-sm font-bold text-white shadow-[0_6px_16px_-6px_rgba(22,119,255,0.9)]">
+                <span className="tnum flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent text-sm font-bold text-on-accent shadow-[0_6px_16px_-6px_rgba(249,115,22,0.9)]">
                   {i + 1}
                 </span>
                 <span>
@@ -162,7 +162,7 @@ export function AuthShell({
           className="flex flex-col items-center justify-center rounded-xl border border-border bg-card px-6 py-10 shadow-[0_1px_2px_rgba(16,42,80,0.06)] sm:px-10"
         >
           <div className="w-full max-w-sm text-center">
-            <Tag color="blue" className="mb-3">
+            <Tag color="orange" className="mb-3">
               {badge}
             </Tag>
             <h2 className="text-[26px] font-extrabold tracking-tight text-card-foreground">{title}</h2>

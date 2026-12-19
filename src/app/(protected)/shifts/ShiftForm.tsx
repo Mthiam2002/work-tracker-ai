@@ -209,7 +209,7 @@ export function ShiftForm({
     detected.push(`${hoursLabel(estimate.overtimeHours)} supplémentaires retenues – majoration +${Math.round(economy.overtimeMult * 100)}%`);
 
   const sectionTitle = "text-[13px] font-semibold text-card-foreground";
-  const numBadge = "text-accent font-bold";
+  const numBadge = "text-accent-text font-bold";
 
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
@@ -232,12 +232,12 @@ export function ShiftForm({
                     aria-pressed={active}
                     className={`relative rounded-lg border p-3.5 text-left transition ${
                       active
-                        ? "border-[#1677ff] bg-[#1677ff]/[0.06] shadow-[0_0_0_2px_rgba(22,119,255,0.12)]"
-                        : "border-border bg-card hover:border-[#1677ff]/50 hover:bg-muted/60"
+                        ? "border-accent bg-accent/[0.06] shadow-[0_0_0_2px_rgba(249,115,22,0.12)]"
+                        : "border-border bg-card hover:border-accent/50 hover:bg-muted/60"
                     }`}
                   >
                     {active && (
-                      <span className="absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#1677ff] text-[10px] font-bold text-white">
+                      <span className="absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-on-accent">
                         ✓
                       </span>
                     )}
@@ -319,7 +319,7 @@ export function ShiftForm({
                 <span className="text-[16px]">☀️</span>
                 <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#1677ff] to-[#69b1ff] transition-all"
+                    className="h-full rounded-full bg-gradient-to-r from-accent to-[#fb923c] transition-all"
                     style={{ width: `${barPct}%` }}
                   />
                 </div>
@@ -327,7 +327,7 @@ export function ShiftForm({
               </div>
               <div className="mt-1.5 flex items-center text-[11.5px] text-muted-foreground">
                 <span className="tnum">{startTime || "--:--"}</span>
-                <span className="tnum mx-auto text-[14px] font-extrabold text-[#1677ff]">
+                <span className="tnum mx-auto text-[14px] font-extrabold text-accent-text">
                   {estimate ? hoursLabel(estimate.totalHours) : "—"}
                 </span>
                 <span className="tnum">{endTime || "--:--"}</span>
@@ -354,7 +354,7 @@ export function ShiftForm({
             />
             <span className="text-[11.5px] text-muted-foreground">min</span>
             <Tooltip title="La pause est toujours rémunérée (incluse dans le total)">
-              <Tag color="blue" className="m-0 cursor-help">
+              <Tag color="orange" className="m-0 cursor-help">
                 Rémunérée
               </Tag>
             </Tooltip>
@@ -412,7 +412,7 @@ export function ShiftForm({
             <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
               <Link
                 href="/settings"
-                className="rounded-lg border border-border bg-card p-3.5 transition hover:border-[#1677ff]/50 hover:bg-muted/60"
+                className="rounded-lg border border-border bg-card p-3.5 transition hover:border-accent/50 hover:bg-muted/60"
               >
                 <span className="block text-[16px]">👻</span>
                 <span className="mt-1 block text-[12px] font-bold text-card-foreground">Majoration(s)</span>
@@ -437,7 +437,7 @@ export function ShiftForm({
               {showRepeatTile && (
                 <a
                   href="#copier-vacation"
-                  className="rounded-lg border border-border bg-card p-3.5 transition hover:border-[#1677ff]/50 hover:bg-muted/60"
+                  className="rounded-lg border border-border bg-card p-3.5 transition hover:border-accent/50 hover:bg-muted/60"
                 >
                   <span className="block text-[16px]">🔁</span>
                   <span className="mt-1 block text-[12px] font-bold text-card-foreground">Répéter</span>
@@ -460,7 +460,7 @@ export function ShiftForm({
             </Button>
             <Link
               href="/calendar"
-              className="mt-2 block text-center text-[12.5px] font-medium text-muted-foreground transition hover:text-[#1677ff]"
+              className="mt-2 block text-center text-[12.5px] font-medium text-muted-foreground transition hover:text-accent-text"
             >
               Annuler
             </Link>
@@ -478,7 +478,7 @@ export function ShiftForm({
           className="motion-safe:animate-[card-in_500ms_ease-out_both]"
           title={
             <span className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-profit text-[13px] text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-profit text-[13px] text-on-accent">
                 🧾
               </span>
               Récapitulatif
@@ -510,7 +510,7 @@ export function ShiftForm({
             </div>
 
             <div className="flex items-center gap-3 rounded-lg bg-muted p-3.5">
-              <span className="tnum flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-profit text-[15px] font-bold text-white">
+              <span className="tnum flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-profit text-[15px] font-bold text-on-accent">
                 €
               </span>
               <span>
@@ -540,10 +540,10 @@ export function ShiftForm({
                 </div>
                 {estimate && estimate.overtimeHours > 0 && (
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#1677ff]">
+                    <dt className="text-accent-text">
                       Heures suppl. ({hoursLabel(estimate.overtimeHours)}, +{Math.round(economy.overtimeMult * 100)}%)
                     </dt>
-                    <dd className="tnum font-semibold text-[#1677ff]">{eur.format(estimate.hsPay)}</dd>
+                    <dd className="tnum font-semibold text-accent-text">{eur.format(estimate.hsPay)}</dd>
                   </div>
                 )}
                 <div className="flex justify-between gap-2">

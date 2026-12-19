@@ -29,7 +29,7 @@ export function Landing() {
       >
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3.5">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-white shadow-[0_6px_16px_-6px_rgba(22,119,255,0.8)]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-on-accent shadow-[0_6px_16px_-6px_rgba(249,115,22,0.8)]">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" strokeLinecap="round" />
@@ -85,7 +85,7 @@ export function Landing() {
       <footer className="border-t border-border bg-background px-6 py-8">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
           <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10 text-accent">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10 text-accent-text">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" strokeLinecap="round" />

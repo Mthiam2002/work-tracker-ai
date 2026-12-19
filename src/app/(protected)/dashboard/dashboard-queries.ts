@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
+import { brutToNet } from "@/lib/salary";
 
 export type PeriodTotal = { hours: number; pay: number; count: number };
 
@@ -63,7 +64,6 @@ export async function getDashboardData() {
 }
 
 export type MonthPoint = { key: string; label: string; hours: number; pay: number; count: number };
-
 export async function getMonthlyEvolution(months = 6): Promise<MonthPoint[]> {
   const { userId } = await auth();
   if (!userId) throw new Error("Utilisateur non authentifié");
@@ -87,6 +87,71 @@ export async function getMonthlyEvolution(months = 6): Promise<MonthPoint[]> {
     });
   }
   return points;
+}
+
+export type WeekdaySplit = { day: number; label: string; hours: number; pay: number };
+
+const WEEKDAY_LABELS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+
+/**
+ * Répartition des heures par jour de la semaine sur le mois en cours
+ * (0 = lundi … 6 = dimanche) — alimente le donut du dashboard.
+ */
+export async function getWeekdaySplit(): Promise<WeekdaySplit[]> {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Utilisateur non authentifié");
+
+  const now = new Date();
+  const from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const to = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+
+  const shifts = await prisma.workShift.findMany({
+    where: { userId, startDate: { gte: from, lt: to } },
+    select: { startDate: true, totalHours: true, estimatedPay: true },
+  });
+
+  const buckets: WeekdaySplit[] = WEEKDAY_LABELS.map((label, i) => ({ day: i, label, hours: 0, pay: 0 }));
+  for (const s of shifts) {
+    const idx = (s.startDate.getUTCDay() + 6) % 7; // 0 = lundi
+    buckets[idx].hours += s.totalHours;
+    buckets[idx].pay += s.estimatedPay;
+  }
+  return buckets;
+}
+
+export type CumPoint = { day: number; cum: number };
+
+/**
+ * Cumul des revenus nets jour après jour sur le mois en cours
+ * (du 1er jusqu'à aujourd'hui) — alimente le graphe « flux de revenus ».
+ */
+export async function getMonthCumulative(netRatio: number): Promise<{ points: CumPoint[]; daysInMonth: number }> {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Utilisateur non authentifié");
+
+  const now = new Date();
+  const from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const to = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+  // Dernier jour du mois courant (Date.UTC(y, m+1, 0)).
+  const daysInMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate();
+  const todayDay = now.getUTCDate();
+
+  const shifts = await prisma.workShift.findMany({
+    where: { userId, startDate: { gte: from, lt: to } },
+    orderBy: { startDate: "asc" },
+    select: { startDate: true, estimatedPay: true },
+  });
+
+  const perDay = new Array<number>(daysInMonth + 1).fill(0);
+  for (const s of shifts) perDay[s.startDate.getUTCDate()] += brutToNet(s.estimatedPay, netRatio);
+
+  const points: CumPoint[] = [];
+  let cum = 0;
+  for (let d = 1; d <= Math.min(todayDay, daysInMonth); d++) {
+    cum += perDay[d];
+    points.push({ day: d, cum });
+  }
+  return { points, daysInMonth };
 }
 
 export async function getMonthShifts(year: number, month: number) {

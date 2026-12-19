@@ -37,7 +37,7 @@ export async function ReminderBanner() {
         </div>
         <Link
           href="/shifts/new"
-          className="shrink-0 rounded-full bg-amber-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-amber-700"
+          className="shrink-0 rounded-full bg-amber-600 px-5 py-2.5 text-sm font-medium text-on-accent transition hover:bg-amber-700"
         >
           Pointer maintenant
         </Link>

@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DESIGN TOKENS — Work Tracker (style : Ant Design officiel)
-   Palette Ant : fond gris #f5f5f5, cartes blanches, bleu
-   #1677FF en primaire. Succès / erreur / warning Ant.
+   DESIGN TOKENS — Work Tracker (style FlowBoard : dark + orange)
+   Thème sombre par défaut (fond quasi noir, cartes #141414,
+   accent orange #f97316). Le thème clair reste disponible via
+   le bouton 🌙/☀️.
    Chiffres : Fira Code (tabulaire), texte : Fira Sans.
    ============================================================ */
 :root {
-  /* Mode clair (tokens Ant : colorBgLayout / colorBgContainer / …) */
+  /* Mode clair (accent orange FlowBoard) */
   --background: #f5f5f5;
   --foreground: rgba(0, 0, 0, 0.88);
   --card: #ffffff;
@@ -16,9 +17,9 @@
   --muted-foreground: rgba(0, 0, 0, 0.65);
   --border: #f0f0f0;          /* colorBorderSecondary (cartes, séparateurs) */
   --border-strong: #d9d9d9;   /* colorBorder (champs de saisie) */
-  --accent: #1677ff;
+  --accent: #f97316;
   --accent-foreground: #ffffff;
-  --ring: #1677ff;
+  --ring: #f97316;
 
   /* Sémantique paie (palette Ant) */
   --profit: #52c41a;   /* colorSuccess */
@@ -30,12 +31,24 @@
   --hero-from: #ffffff;
   --hero-to: #e8f2ff;
 
-  /* Panneaux admin (hero dashboard / pages protégées) : bleu Ant Pro */
-  --panel-from: #1677ff;
-  --panel-to: #0958d9;
+  /* Panneaux admin (hero dashboard / pages protégées) : orange */
+  --panel-from: #fb923c;
+  --panel-to: #ea580c;
 
-  /* Bleu clair lisible sur panneaux sombres */
-  --accent-soft: #7db4ff;
+  /* Orange clair lisible sur panneaux sombres */
+  --accent-soft: #fdba74;
+
+  /* Texte foncé posé sur une surface pleine (orange, ambre, vert) :
+     contraste ~7:1 dans les deux thèmes. */
+  --on-accent: #1c1917;
+
+  /* Variantes « texte » des couleurs sémantiques : lisibles sur carte
+     blanche (≥ 4.5:1) alors que les variantes vives servent de fond. */
+  --accent-text: #c2410c;
+  --profit-text: #237804;
+  --loss-text: #cf1322;
+  --premium-text: #722ed1;
+  --warning-text: #b45309;
 
   /* Rayons / espacements dashboard (dense) */
   --radius-card: 0.5rem;
@@ -43,36 +56,48 @@
 }
 
 /* ------------------------------------------------------------
-   Mode sombre (optionnel, activé par le bouton de thème).
-   Défaut : clair — cette classe n'apparaît que si l'utilisateur
-   clique sur le bouton 🌙/☀️.
+   Mode sombre — défaut (FlowBoard) : fond quasi noir,
+   cartes #141414, bordures #262626, accent orange.
    ------------------------------------------------------------ */
 .dark {
-  --background: #000000;
-  --foreground: rgba(255, 255, 255, 0.85);
+  --background: #0a0a0a;
+  --foreground: #ffffff;
   --card: #141414;
-  --card-foreground: rgba(255, 255, 255, 0.85);
-  --muted: #1f1f1f;
-  --muted-foreground: rgba(255, 255, 255, 0.65);
-  --border: #303030;
-  --border-strong: #424242;
-  --accent: #1668dc;
+  --card-foreground: #ffffff;
+  --muted: #1c1c1c;
+  --muted-foreground: rgba(255, 255, 255, 0.78);
+  --border: #262626;
+  --border-strong: #3a3a3a;
+  --accent: #f97316;
   --accent-foreground: #ffffff;
-  --ring: #1668dc;
+  --ring: #f97316;
 
-  /* Sémantique paie (darkAlgorithm Ant) */
-  --profit: #49aa19;
-  --loss: #dc4446;
+  /* Sémantique paie */
+  --profit: #22c55e;
+  --loss: #ef4444;
   --premium: #a78bfa;
-  --warning: #d89614;
+  --warning: #f59e0b;
 
   /* Hero marketing en mode sombre */
-  --hero-from: #0d1c38;
-  --hero-to: #070f24;
+  --hero-from: #1c1305;
+  --hero-to: #0f0a04;
 
-  /* Panneaux admin plus profonds */
-  --panel-from: #0958d9;
-  --panel-to: #003eb3;
+  /* Panneaux admin : dégradé orange */
+  --panel-from: #f97316;
+  --panel-to: #c2410c;
+
+  --accent-soft: #fdba74;
+
+  /* Texte foncé sur surface pleine (identique au clair : l'orange
+     vif est conservé en fond, le texte doit rester sombre). */
+  --on-accent: #1c1917;
+
+  /* Variantes « texte » : vivid sur fond sombre (≥ 4.5:1). */
+  --accent-text: #fb923c;
+  --profit-text: #22c55e;
+  --loss-text: #ef4444;
+  --premium-text: #a78bfa;
+  --warning-text: #f59e0b;
 }
 
 @theme inline {
@@ -93,6 +118,14 @@
   --color-warning: var(--warning);
   --color-accent-soft: var(--accent-soft);
 
+  /* Variantes contraste : texte lisible + texte sur surface pleine */
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-profit-text: var(--profit-text);
+  --color-loss-text: var(--loss-text);
+  --color-premium-text: var(--premium-text);
+  --color-warning-text: var(--warning-text);
+
   --font-sans: var(--font-fira-sans), system-ui, sans-serif;
   --font-mono: var(--font-fira-code), ui-monospace, monospace;
 
@@ -112,6 +145,43 @@ body {
   font-family: var(--font-fira-code), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
+}
+
+/* ------------------------------------------------------------
+   Ant Design : contraste garanti sur fond sombre comme clair.
+   - Segmented : piste visible + pastille active orange avec texte
+     foncé (le fond neutre d'Ant rendait le libellé illisible).
+   - Bouton primaire : texte foncé sur orange (le blanc sur orange
+     vif n'atteint pas le contraste AA).
+   Hors cascade layers + !important pour passer après les styles
+   injectés par Ant.
+   ------------------------------------------------------------ */
+.ant-segmented {
+  background-color: var(--muted) !important;
+}
+/* Dès que le thumb (pastille animée) est monté, rc-segmented retire
+   -item-selected : c'est le thumb qui porte le fond sélectionné. */
+.ant-segmented-thumb {
+  background-color: var(--accent) !important;
+}
+.ant-segmented-item-selected,
+.ant-segmented-item-selected .ant-segmented-item-label {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+/* Texte de l'option active (classe conservée même avec le thumb) */
+.ant-segmented-item-selected-text,
+.ant-segmented-item-selected-text .ant-segmented-item-label {
+  color: var(--on-accent) !important;
+}
+
+/* Tags Ant : texte des tags orange assombri (≥ 4.5:1 sur fond teinté) */
+.ant-tag-orange {
+  color: var(--accent-text) !important;
+}
+.ant-btn-primary:not(:disabled),
+.ant-btn-primary:not(:disabled) .ant-btn-icon {
+  color: var(--on-accent) !important;
 }
 
 /* ------------------------------------------------------------
@@ -137,17 +207,17 @@ body {
    littérales, pour ne jamais lire celles de Clerk. */
 .auth-form .cl-formButtonPrimary,
 .auth-form .cl-socialButtonsBlockButton {
-  --accent: #2563eb;
+  --accent: #ea580c;
   --accent-foreground: #ffffff;
 }
 .auth-form .cl-formButtonPrimary {
-  background-color: #1677ff !important;
-  color: #ffffff !important;
+  background-color: #f97316 !important;
+  color: #1c1917 !important;
   border-radius: 0.375rem !important;
   font-weight: 600 !important;
 }
 .auth-form .cl-formButtonPrimary:hover {
-  background-color: #4096ff !important;
+  background-color: #fb923c !important;
 }
 .auth-form .cl-socialButtonsBlockButton {
   background-color: var(--card) !important;

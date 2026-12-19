@@ -68,7 +68,7 @@ export function CopyShiftCard({ last }: { last: LastShiftInfo }) {
       className="motion-safe:animate-[card-in_500ms_ease-out_both]"
       title={
         <span className="flex items-center gap-2 text-[13px]">
-          <CopyOutlined className="text-[#1677ff]" /> Copier une vacation
+          <CopyOutlined className="text-accent-text" /> Copier une vacation
         </span>
       }
     >

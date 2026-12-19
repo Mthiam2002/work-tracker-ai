@@ -21,7 +21,7 @@ export default async function PayslipsPage({
       <div className="min-w-0">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-[12.5px] font-medium text-card-foreground transition hover:border-[#1677ff]/50 hover:text-[#1677ff]"
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-[12.5px] font-medium text-card-foreground transition hover:border-accent/50 hover:text-accent-text"
         >
           Retour au tableau de bord
         </Link>
@@ -35,7 +35,7 @@ export default async function PayslipsPage({
           </div>
           <Link
             href="/payslips/upload"
-            className="rounded-lg bg-accent px-5 py-2.5 text-[12px] font-medium text-white transition hover:bg-[#4096ff]"
+            className="rounded-lg bg-accent px-5 py-2.5 text-[12px] font-medium text-on-accent transition hover:brightness-110"
           >
             + Ajouter un bulletin
           </Link>
@@ -46,7 +46,7 @@ export default async function PayslipsPage({
             <Link
               href="/payslips"
               className={`rounded-lg px-4 py-2 text-[12px] font-medium transition ${
-                !selectedYear ? "bg-accent text-white" : "border border-border bg-card text-card-foreground hover:bg-muted"
+                !selectedYear ? "bg-accent text-on-accent" : "border border-border bg-card text-card-foreground hover:bg-muted"
               }`}
             >
               Tous
@@ -56,7 +56,7 @@ export default async function PayslipsPage({
                 key={y}
                 href={`/payslips?year=${y}`}
                 className={`rounded-lg px-4 py-2 text-[12px] font-medium transition ${
-                  selectedYear === y ? "bg-accent text-white" : "border border-border bg-card text-card-foreground hover:bg-muted"
+                  selectedYear === y ? "bg-accent text-on-accent" : "border border-border bg-card text-card-foreground hover:bg-muted"
                 }`}
               >
                 {y}

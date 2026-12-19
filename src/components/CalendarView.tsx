@@ -68,7 +68,7 @@ function Badge({ s }: { s: CalShift }) {
   return (
     <div
       title={`${fmtHM(s.startTime)} → ${fmtHM(s.endTime)}${night} · pause ${s.breakMinutes} min`}
-      className="mt-1 flex items-center gap-1 truncate rounded-md bg-accent px-1.5 py-1 text-[9.5px] font-semibold leading-tight text-white sm:text-[10.5px]"
+      className="mt-1 flex items-center gap-1 truncate rounded-md bg-accent px-1.5 py-1 text-[9.5px] font-semibold leading-tight text-on-accent sm:text-[10.5px]"
     >
       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
       <span className="truncate">
@@ -167,18 +167,18 @@ export function CalendarView({
             <Link
               href={prevHref}
               aria-label="Mois précédent"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-[15px] font-bold text-card-foreground transition hover:bg-[#1677ff]/10 hover:text-[#1677ff]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-[15px] font-bold text-card-foreground transition hover:bg-accent/10 hover:text-accent-text"
             >
               <LeftOutlined />
             </Link>
-            <span className="flex items-center gap-2 rounded-full bg-[#1677ff]/10 px-4 py-1.5 text-[13px] font-bold text-card-foreground">
-              <CalendarOutlined className="text-[#1677ff]" />
+            <span className="flex items-center gap-2 rounded-full bg-accent/10 px-4 py-1.5 text-[13px] font-bold text-card-foreground">
+              <CalendarOutlined className="text-accent-text" />
               {monthLabel}
             </span>
             <Link
               href={nextHref}
               aria-label="Mois suivant"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-[15px] font-bold text-card-foreground transition hover:bg-[#1677ff]/10 hover:text-[#1677ff]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-[15px] font-bold text-card-foreground transition hover:bg-accent/10 hover:text-accent-text"
             >
               <RightOutlined />
             </Link>
@@ -243,7 +243,7 @@ export function CalendarView({
                           <Badge key={s.id} s={s} />
                         ))}
                         {cellShifts.length > 2 && (
-                          <span className="mt-1 block text-[10px] font-semibold text-accent">+{cellShifts.length - 2}</span>
+                          <span className="mt-1 block text-[10px] font-semibold text-accent-text">+{cellShifts.length - 2}</span>
                         )}
                       </span>
                     )}
@@ -297,7 +297,7 @@ export function CalendarView({
                         <Badge key={s.id} s={s} />
                       ))}
                       {cellShifts.length > 3 && (
-                        <span className="mt-1 block text-[10px] font-semibold text-accent">+{cellShifts.length - 3}</span>
+                        <span className="mt-1 block text-[10px] font-semibold text-accent-text">+{cellShifts.length - 3}</span>
                       )}
                     </span>
                   </button>
@@ -315,7 +315,7 @@ export function CalendarView({
               </h2>
               <Link
                 href="/shifts/new"
-                className="rounded-full bg-accent px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-accent/90"
+                className="rounded-full bg-accent px-3 py-1.5 text-[11px] font-semibold text-on-accent shadow-sm transition hover:bg-accent/90"
               >
                 + Ajouter
               </Link>

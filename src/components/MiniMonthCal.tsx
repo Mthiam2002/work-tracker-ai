@@ -49,8 +49,8 @@ export function MiniMonthCal({
     if (day === null) return "text-transparent";
     const isMarked = inM && marked.has(day);
     const isSel = inM && day === sel;
-    if (isMarked) return "bg-[#1677ff] font-bold text-white";
-    if (isSel) return "ring-1 ring-[#1677ff] font-bold text-[#1677ff]";
+    if (isMarked) return "bg-accent font-bold text-on-accent";
+    if (isSel) return "ring-1 ring-accent font-bold text-accent-text";
     return inM ? "text-card-foreground hover:bg-muted" : "text-muted-foreground/50";
   };
 
@@ -58,7 +58,7 @@ export function MiniMonthCal({
     <div className="mt-3 rounded-lg border border-border bg-muted/40 p-3">
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-[12.5px] font-bold text-card-foreground">
-          <CalendarOutlined className="text-[#1677ff]" /> Calendrier
+          <CalendarOutlined className="text-accent-text" /> Calendrier
         </span>
         <Segmented
           size="small"
@@ -73,7 +73,7 @@ export function MiniMonthCal({
       </div>
 
       <p className="tnum mt-2 flex items-center justify-between text-[11px] font-semibold text-muted-foreground">
-        <span>‹</span> {monthLabel} <span>›</span>
+        <span>â€¹</span> {monthLabel} <span>â€º</span>
       </p>
 
       {tab === "mois" && (
@@ -91,7 +91,7 @@ export function MiniMonthCal({
               onClick={() => c !== null && setSel(c)}
               className={`tnum rounded-md py-1 text-[10px] transition ${dayCls(c)}`}
             >
-              {c ?? "·"}
+              {c ?? "Â·"}
             </button>
           ))}
         </div>
@@ -118,9 +118,9 @@ export function MiniMonthCal({
           <button
             type="button"
             onClick={() => setSel((s) => Math.max(1, s - 1))}
-            className="text-muted-foreground hover:text-[#1677ff]"
+            className="text-muted-foreground hover:text-accent-text"
           >
-            ‹
+            â€¹
           </button>
           <span className="text-center">
             <span className="tnum block text-[20px] font-extrabold leading-none text-card-foreground">
@@ -133,9 +133,9 @@ export function MiniMonthCal({
           <button
             type="button"
             onClick={() => setSel((s) => Math.min(daysInMonth, s + 1))}
-            className="text-muted-foreground hover:text-[#1677ff]"
+            className="text-muted-foreground hover:text-accent-text"
           >
-            ›
+            â€º
           </button>
         </div>
       )}

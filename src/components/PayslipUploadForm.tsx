@@ -58,7 +58,7 @@ export function PayslipUploadForm() {
           type="file"
           accept="application/pdf,.pdf"
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          className="w-full rounded-2xl border border-dashed border-border bg-muted/60 px-4 py-6 text-sm text-muted-foreground file:mr-4 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-accent/90"
+          className="w-full rounded-2xl border border-dashed border-border bg-muted/60 px-4 py-6 text-sm text-muted-foreground file:mr-4 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-medium file:text-on-accent hover:file:bg-accent/90"
         />
         {file && (
           <p className="mt-1.5 text-xs text-muted-foreground">
@@ -103,7 +103,7 @@ export function PayslipUploadForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="flex h-12 w-full items-center justify-center rounded-full bg-accent px-7 text-[15px] font-medium text-white transition hover:bg-accent/90 disabled:opacity-50"
+        className="flex h-12 w-full items-center justify-center rounded-full bg-accent px-7 text-[15px] font-medium text-on-accent transition hover:bg-accent/90 disabled:opacity-50"
       >
         {isPending ? "Téléversement..." : "Téléverser le bulletin"}
       </button>
@@ -112,8 +112,8 @@ export function PayslipUploadForm() {
         <p
           className={`rounded-2xl px-4 py-3 text-sm ${
             isError
-              ? "bg-loss/12 text-loss"
-              : "bg-profit/12 text-profit"
+              ? "bg-loss/12 text-loss-text"
+              : "bg-profit/12 text-profit-text"
           }`}
         >
           {message}
