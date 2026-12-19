@@ -45,7 +45,8 @@ export function MonthlyChart({ points, netRatio }: { points: MonthPoint[]; netRa
   const topLabel = (p: MonthPoint) => {
     if (p.count === 0) return "0 €";
     if (mode === "heures") return hoursLabel(p.hours);
-    return `${eur0.format(value(p))} €`.replace("€€", "€");
+    // eur0 (style: "currency") inclut déjà le € en fr-FR : ne pas le rajouter.
+    return eur0.format(value(p));
   };
 
   const ticks = [1, 0.75, 0.5, 0.25, 0].map((f) => max * f);

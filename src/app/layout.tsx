@@ -48,7 +48,9 @@ export default function RootLayout({
         <ServiceWorkerRegister />
         <ThemeProvider>
           <ClerkProvider>
-            <AntdRegistry>
+            {/* `layer` : enveloppe les styles Ant Design dans @layer antd,
+                pour qu'ils n'écrasent plus les utilitaires Tailwind (text-*). */}
+            <AntdRegistry layer>
               <AntdProvider>{children}</AntdProvider>
             </AntdRegistry>
           </ClerkProvider>

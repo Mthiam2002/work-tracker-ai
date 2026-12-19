@@ -72,7 +72,7 @@ export default async function CalendarPage({
       <div className="min-w-0">
         {/* Hero */}
         <section
-          className="relative overflow-hidden rounded-2xl text-on-accent shadow-[0_1px_2px_rgba(16,42,80,0.12)] motion-safe:animate-[card-in_500ms_ease-out_both]"
+          className="relative overflow-hidden rounded-2xl text-white shadow-[0_1px_2px_rgba(16,42,80,0.12)] motion-safe:animate-[card-in_500ms_ease-out_both]"
           style={{ background: "linear-gradient(120deg, var(--panel-from) 0%, var(--panel-to) 100%)" }}
         >
           <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent/30 blur-3xl" />
@@ -80,7 +80,7 @@ export default async function CalendarPage({
           <div className="relative p-6 sm:p-7">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[12.5px] font-medium text-on-accent backdrop-blur transition hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-full bg-black/25 px-4 py-2 text-[12.5px] font-semibold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-black/40"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-3.5 w-3.5">
                 <path d="M19 12H5M12 19l-7-7 7-7" strokeLinecap="round" strokeLinejoin="round" />
@@ -89,7 +89,7 @@ export default async function CalendarPage({
             </Link>
             <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-[13px] font-medium text-on-accent">Calendrier</p>
+                <p className="text-[13px] font-medium text-white/85">Calendrier</p>
                 <h1 className="mt-1 flex items-center gap-2.5 text-[30px] font-extrabold leading-none tracking-tight sm:text-[34px]">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-8 w-8">
                     <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
@@ -97,22 +97,22 @@ export default async function CalendarPage({
                   </svg>
                   {label}
                 </h1>
-                <p className="mt-2 max-w-[420px] text-[12.5px] leading-snug text-on-accent">
+                <p className="mt-2 max-w-[420px] text-[12.5px] leading-snug text-white/85">
                   Suivez vos heures, vos revenus et vos prochaines vacations en un coup d&apos;œil.
                 </p>
               </div>
               {/* KPI glass */}
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end hidden sm:flex">
-                <div className="rounded-xl border border-white/20 bg-white/10 px-5 py-3.5 text-right backdrop-blur-sm">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-on-accent">Vacations ce mois</p>
+                <div className="rounded-xl border border-white/20 bg-black/25 px-5 py-3.5 text-right backdrop-blur-sm">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/80">Vacations ce mois</p>
                   <p className="tnum mt-1 text-[22px] font-extrabold leading-none">{shifts.length}</p>
                 </div>
-                <div className="rounded-xl border border-white/20 bg-white/10 px-5 py-3.5 text-right backdrop-blur-sm">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-on-accent">Brut estimé</p>
+                <div className="rounded-xl border border-white/20 bg-black/25 px-5 py-3.5 text-right backdrop-blur-sm">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/80">Brut estimé</p>
                   <p className="tnum mt-1 text-[22px] font-extrabold leading-none">{eur.format(monthPay)}</p>
                 </div>
-                <div className="rounded-xl border border-white/20 bg-white/10 px-5 py-3.5 text-right backdrop-blur-sm">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-on-accent">Heures totales</p>
+                <div className="rounded-xl border border-white/20 bg-black/25 px-5 py-3.5 text-right backdrop-blur-sm">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/80">Heures totales</p>
                   <p className="tnum mt-1 text-[22px] font-extrabold leading-none">{hoursLabel(monthHours)}</p>
                 </div>
               </div>

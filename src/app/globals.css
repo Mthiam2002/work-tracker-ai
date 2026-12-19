@@ -1,3 +1,12 @@
+/* Ordre des cascade layers — à déclarer AVANT l'import Tailwind.
+   Ant Design injecte ses styles via @layer antd (voir <AntdRegistry layer>) :
+   - au-dessus de `base`, sinon le preflight Tailwind (button { font: inherit;
+     background-color: transparent; border-radius: 0 }) écrase les composants ;
+   - sous `utilities`, sinon la règle globale d'Ant `a { color: link }`
+     écrase les classes text-* sur les liens (les @layer sont ordonnés par
+     première apparition, les règles hors layer battent tous les @layer). */
+@layer theme, base, antd, components, utilities;
+
 @import "tailwindcss";
 
 /* ============================================================
@@ -32,8 +41,8 @@
   --hero-to: #e8f2ff;
 
   /* Panneaux admin (hero dashboard / pages protégées) : orange */
-  --panel-from: #fb923c;
-  --panel-to: #ea580c;
+  --panel-from: #d14409;
+  --panel-to: #b8430c;
 
   /* Orange clair lisible sur panneaux sombres */
   --accent-soft: #fdba74;
@@ -83,8 +92,8 @@
   --hero-to: #0f0a04;
 
   /* Panneaux admin : dégradé orange */
-  --panel-from: #f97316;
-  --panel-to: #c2410c;
+  --panel-from: #d14409;
+  --panel-to: #a03a0c;
 
   --accent-soft: #fdba74;
 

@@ -33,8 +33,17 @@ export function AntdProvider({ children }: { children: ReactNode }) {
         token: {
           colorPrimary: "#f97316",
           colorInfo: "#f97316",
-          colorLink: "#f97316",
+          // Liens antd (« Voir », etc.) : #f97316 sur blanc = 2,8:1
+          // (sous le minimum AA 4,5:1). En clair on assombrit vers
+          // orange-700 (≈5,2:1) ; en sombre #f97316 garde ≈7:1.
+          colorLink: dark ? "#f97316" : "#c2410c",
           fontFamily: "var(--font-fira-sans), system-ui, -apple-system, sans-serif",
+        },
+        components: {
+          Pagination: {
+            // Page active du Table : même contraste que colorLink.
+            itemActiveColor: dark ? "#f97316" : "#c2410c",
+          },
         },
       }}
     >
