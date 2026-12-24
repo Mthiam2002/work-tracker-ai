@@ -16,7 +16,7 @@ import { RecentShifts } from "@/components/RecentShifts";
 import { CashFlow } from "@/components/CashFlow";
 import { GoalsProgress, type Goal } from "@/components/GoalsProgress";
 import { InsightsBanner } from "@/components/InsightsBanner";
-import { getNetRatio, getHourlyRate } from "../settings/settings-actions";
+import { getNetRatio } from "../settings/settings-actions";
 import { brutToNet } from "@/lib/salary";
 import { eurLabel, hoursLabel } from "@/lib/format";
 import type { PeriodPair } from "@/components/DashboardOverview";
@@ -92,8 +92,9 @@ const icons = {
 };
 
 /** Objectifs mensuels (heures & revenus) et hebdomadaire (vacations). */
-const GOAL_HOURS = 150;
-const GOAL_SHIFTS_WEEK = 5;
+const GOAL_HOURS = 156;
+const GOAL_REVENUE = 2000;
+const GOAL_SHIFTS_WEEK = 3;
 
 export default async function DashboardPage() {
   await requireAuth("/dashboard");
@@ -101,14 +102,13 @@ export default async function DashboardPage() {
   const firstName = clerkUser?.firstName ?? "Mamoudou";
 
   const netRatio = await getNetRatio();
-  const [{ week, month, year, prevWeek, prevMonth, prevYear }, evolution, initialShifts, split, cumulative, hourlyRate] =
+  const [{ week, month, year, prevWeek, prevMonth, prevYear }, evolution, initialShifts, split, cumulative] =
     await Promise.all([
       getDashboardData(),
       getMonthlyEvolution(6),
       getShiftsPage({ page: 1, pageSize: 5 }),
       getWeekdaySplit(),
       getMonthCumulative(netRatio),
-      getHourlyRate(),
     ]);
 
   const periods: Record<"week" | "month" | "year", PeriodPair> = {
@@ -125,7 +125,6 @@ export default async function DashboardPage() {
   const monthLabel = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(new Date());
   const generatedAt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
 
-  const revenueTarget = hourlyRate * GOAL_HOURS;
   const goals: Goal[] = [
     {
       label: "Heures du mois",
@@ -139,9 +138,9 @@ export default async function DashboardPage() {
     {
       label: "Revenus du mois (brut)",
       value: month.pay,
-      target: revenueTarget,
+      target: GOAL_REVENUE,
       valueLabel: eurLabel(month.pay),
-      targetLabel: eurLabel(revenueTarget),
+      targetLabel: eurLabel(GOAL_REVENUE),
       tone: "profit",
       icon: icons.wallet,
     },
